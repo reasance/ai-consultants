@@ -488,6 +488,22 @@ EOF
     assert_eq "1|false" "$rc|$([[ -e "$request_body" ]] && echo true || echo false)" \
         "Qwen4 rejects the legacy text-only DashScope wire before dispatch"
 
+    local model_effort consultant model effort provider
+    for model_effort in "Qwen3 qwen4-35b-a3b xhigh" "GLM glm-5.4 xhigh" "MiniMax MiniMax-M4 none"; do
+        read -r consultant model effort <<< "$model_effort"
+        provider=$(to_upper "$consultant")
+        rm -f "$request_body"
+        rc=0
+        (
+            export "${provider}_API_KEY=test" "${provider}_FORMAT=openai"
+            export "${provider}_REASONING_EFFORT=$effort"
+            PATH="$td:$PATH" REQUEST_BODY_FILE="$request_body" RATE_LIMIT_DIR="$td/rate-december-rejected" \
+                MAX_RETRIES=1 run_api_mode_query "$consultant" "$model" test "$output" 5
+        ) >/dev/null 2>&1 || rc=$?
+        assert_eq "1|false" "$rc|$([[ -e "$request_body" ]] && echo true || echo false)" \
+            "$model rejects unsupported effort $effort before dispatch"
+    done
+
     rc=0
     rm -f "$output"
     PATH="$td:$PATH" DEEPSEEK_API_KEY=test DEEPSEEK_FORMAT=openai \

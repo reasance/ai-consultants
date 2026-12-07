@@ -161,8 +161,8 @@ run_api_mode_query() {
             auth_style="anthropic"
             ;;
         qwen)
-            if [[ "$model" == qwen4-max ]]; then
-                log_error "[$consultant_name] qwen4-max does not use the legacy DashScope text-generation wire. Set QWEN3_FORMAT=openai and a matching QwenCloud OpenAI-compatible QWEN3_API_URL and key."
+            if [[ "$model" == qwen4-max || "$model" == qwen4-35b-a3b ]]; then
+                log_error "[$consultant_name] $model requires QWEN3_FORMAT=openai and a matching QwenCloud OpenAI-compatible QWEN3_API_URL and key."
                 return 1
             fi
             # The DashScope envelope has no reasoning_effort field. Say so
@@ -194,10 +194,18 @@ run_api_mode_query() {
             elif [[ "$(to_upper "$consultant_name")" == META ]]; then
                 request_body=$(build_meta_request "$query" "$model" "$api_max_tokens" "$effort") || return 1
             elif [[ -n "$effort" ]]; then
-                # MiniMax-M3.1-Flash always reasons; the provider answers
+                # Both MiniMax models always reason; the provider answers
                 # none (and the unlisted minimal) with HTTP 400.
-                if [[ "$model" == MiniMax-M3.1-Flash* && ( "$effort" == none || "$effort" == minimal ) ]]; then
+                if [[ ( "$model" == MiniMax-M3.1-Flash* || "$model" == MiniMax-M4 ) && ( "$effort" == none || "$effort" == minimal ) ]]; then
                     log_error "[$consultant_name] $model always reasons: $effort_var must be low|medium|high|xhigh|max"
+                    return 1
+                fi
+                if [[ "$model" == glm-5.4 && "$effort" != low && "$effort" != high && "$effort" != max ]]; then
+                    log_error "[$consultant_name] $model requires $effort_var to be low|high|max"
+                    return 1
+                fi
+                if [[ "$model" == qwen4-35b-a3b ]]; then
+                    log_error "[$consultant_name] Clear $effort_var for $model: QwenCloud does not document reasoning_effort values for this model on this endpoint."
                     return 1
                 fi
                 request_body=$(build_openai_request "$query" "$model" "$api_max_tokens" "$effort")

@@ -6,7 +6,7 @@ AI Consultants is a multi-model coverage system that queries up to 11 AI consult
 
 **Self-Exclusion**: The invoking agent is automatically excluded from both the panel and synthesis. Claude Code won't query or synthesize with Claude, Codex CLI won't query or synthesize with Codex, etc.
 
-**Version**: 5.11.0
+**Version**: 5.12.0
 
 ## Distribution
 
@@ -789,6 +789,15 @@ curl -fsSL https://raw.githubusercontent.com/reasance/ai-consultants/main/script
 
 ## Changelog
 
+
+### v5.12.0 — December model choices
+
+- Add optional GLM-5.4, MiniMax-M4 and Qwen4 35B A3B to the benchmark
+  reference and API cost tables. Existing tier choices remain in use.
+- Reject unsupported reasoning settings before sending requests. Qwen4
+  35B A3B requires an explicit compatible endpoint and regional key. AA
+  evaluated it at xhigh, while the shipped API recipe uses the provider
+  default because the Chat Completions effort enum is undocumented.
 
 ### v5.11.0 — explicit Gemini 4 Neon and AA v5.0.2
 

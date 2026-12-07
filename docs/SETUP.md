@@ -363,6 +363,27 @@ API mode is opt-in: set `MINIMAX_USE_API=true` with `MINIMAX_API_KEY`.
 
 Verify: `mmx --version`
 
+### December model choices
+
+Set `GLM_MODEL=glm-5.4` with a Z.ai Coding Plan key in `GLM_API_KEY`.
+The documented API efforts are `low`, `high`, and `max`. Set
+`MINIMAX_MODEL=MiniMax-M4` to select M4. The M Plan supports it through
+`mmx`, or you can explicitly enable the metered API with
+`MINIMAX_USE_API=true` and `MINIMAX_API_KEY`.
+
+For Qwen4 35B A3B, select the Singapore pay-as-you-go endpoint explicitly.
+Set `QWEN3_API_KEY` privately to your Singapore QwenCloud API key.
+
+```bash
+export QWEN3_MODEL=qwen4-35b-a3b
+export QWEN3_USE_API=true
+export QWEN3_API_URL=https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions
+export QWEN3_FORMAT=openai
+unset QWEN3_REASONING_EFFORT
+```
+
+See [model benchmarks](MODEL_BENCHMARKS.md) for AA's evaluated settings and costs.
+
 ### Meta (Muse Code CLI or Meta Model API) - v5.5
 
 Meta is opt-in. Install Muse Code and sign in once (browser sign-in or an API
