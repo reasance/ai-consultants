@@ -137,9 +137,12 @@ _builtin_rate() {
         deepseek-v4-pro) pair="0.00132 0.00396" ;;
         grok-4.7) pair="0.002 0.006" ;;
         minimax-m3.1-flash) pair="0.00015 0.0006" ;;
+        minimax-m4) pair="0.0008 0.0031" ;;
         muse-wonder-1.0) pair="0.004 0.02" ;;
         muse-spark-1.3) pair="0.00125 0.00425" ;;
         muse-spark-1.3-contributor) pair="0.0001 0.0002" ;;
+        qwen4-35b-a3b) pair="0.00006 0.00036" ;;
+        glm-5.4|glm-5.4[1m]) pair="0.0014 0.0044" ;;
         *) return 1 ;;
     esac
     if [[ "$2" == "input" ]]; then echo "${pair% *}"; else echo "${pair#* }"; fi

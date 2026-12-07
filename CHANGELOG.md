@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 For longer-form release notes (rationale, upgrade guides, performance numbers), see `docs/releases/v<VERSION>.md`.
 
+## [5.12.0] - 2026-12-07
+
+### Added
+
+- Document opt-in GLM-5.4, MiniMax-M4 and Qwen4 35B A3B, with official prices and measured AA v5.0.2 settings.
+
 ## [5.11.0] - 2026-11-25
 
 ### Added

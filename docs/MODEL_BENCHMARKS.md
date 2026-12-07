@@ -1,6 +1,6 @@
 # Model reference: Artificial Analysis Intelligence Index v5.0.2
 
-Generated from controller-models; snapshot 2026-11-25. Each score belongs to its measured effort and benchmark revision.
+Generated from controller-models; snapshot 2026-12-07. Each score belongs to its measured effort and benchmark revision.
 
 | Model | Measured effort | Index v5.0.2 | AA USD/task | Serving evidence |
 |---|---|---:|---:|---|
@@ -26,6 +26,9 @@ Generated from controller-models; snapshot 2026-11-25. Each score belongs to its
 | Gemini 3.8 Flash | medium | 30.1 | $6.26 | registered transports |
 | Gemini 3.8 Flash | low | 22.5 | unknown | registered transports |
 | Qwen4 Max | default | 42.8 | $3.27 | Token Plan API and Qwen Code CLI checked; CLI identity requested-only |
+| GLM-5.4 | max | 42 | $5.08 | registered transports |
+| MiniMax-M4 | default | 47 | $1.74 | registered transports |
+| Qwen4 35B A3B | xhigh | 25 | $0.55 | registered transports |
 
 ## Integration decision
 
@@ -41,7 +44,7 @@ Hydrogen uses gemini-4-hydrogen on the API and exact level IDs gemini-4-hydrogen
 
 Carbon has a unified 1,048,576-token input/output window. Foreground generation supports up to 65,536 output tokens when streaming and 32,768 when non-streaming in the Cloud contract. These provider API limits are not agy CLI output limits. ai-consultants keeps a configured 32,768-token API budget; Carbon remains CLI-only here. Long decode needs continuation or background support and is not enabled by these integrations. Do not send thinking_budget or MINIMAL; sampling overrides are ignored. Explicit context caching is unsupported.
 
-Carbon standard API input/output prices are $2/$10 per million tokens through November 30, 2026, then $4/$20 from December 1. Thinking tokens count as output. ai-consultants uses list rates for conservative estimates; delegation-kit's catalog uses the current promotional rate. Neither estimate is a subscription invoice.
+Argon and Carbon standard API input/output prices are $4/$20 per million tokens from December 1, 2026. The introductory $2/$10 rates ran through November 30. Thinking tokens count as output. AI Consultants uses list rates for conservative estimates. The Delegation Kit catalog uses the rate in effect at generation time. Antigravity subscriptions have separate billing.
 
 Qwen4 uses final `qwen4-max`; `qwen4-max-preview` is separate. The final model supports low/high/xhigh thinking (default high), 1,000,000 total context tokens, and up to 262,144 combined thinking and answer tokens (131,072 output without thinking). The maximum thinking-mode input is 983,616 tokens. OpenAI max_tokens and max_completion_tokens both cap thinking plus answer. Do not reuse the preview model's 393,216-token limit or its effort defaults.
 
