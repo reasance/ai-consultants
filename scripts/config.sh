@@ -180,7 +180,7 @@ export GEMINI_USE_API
 # CODEX CONFIGURATION - The Pragmatist
 # =============================================================================
 
-# Model: "gpt-6.1-sol" (default/premium), "gpt-6-astra" (maximum),
+# Model: "gpt-6.1-sol" (default/premium), "gpt-6.3-astra" (maximum),
 # "gpt-6.1-sol" (standard too), "gpt-6-luna" (economy).
 CODEX_MODEL="${CODEX_MODEL:-gpt-6.1-sol}"
 CODEX_TIMEOUT_SECONDS="${CODEX_TIMEOUT:-0}"
@@ -700,7 +700,7 @@ get_model_for_tier() {
             case "$consultant" in
                 claude)   echo "claude-fable-5-2" ;;
                 gemini)   [[ "$transport" == "api" ]] && echo "gemini-4-hydrogen" || echo "gemini-4-hydrogen-xhigh" ;;
-                codex)    echo "gpt-6-astra" ;;
+                codex)    echo "gpt-6.3-astra" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
                 deepseek) echo "deepseek-flash" ;;
                 glm)      echo "glm-5.3" ;;
@@ -1185,4 +1185,4 @@ list_presets() {
 # VERSION
 # =============================================================================
 
-AI_CONSULTANTS_VERSION="5.12.0"
+AI_CONSULTANTS_VERSION="5.13.0"

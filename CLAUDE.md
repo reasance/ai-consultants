@@ -6,7 +6,7 @@ AI Consultants is a multi-model coverage system that queries up to 11 AI consult
 
 **Self-Exclusion**: The invoking agent is automatically excluded from both the panel and synthesis. Claude Code won't query or synthesize with Claude, Codex CLI won't query or synthesize with Codex, etc.
 
-**Version**: 5.12.0
+**Version**: 5.13.0
 
 ## Distribution
 
@@ -789,6 +789,12 @@ curl -fsSL https://raw.githubusercontent.com/reasance/ai-consultants/main/script
 
 ## Changelog
 
+
+### v5.13.0 — GPT-6.3 Astra in the maximum tier
+
+- Use the exact `gpt-6.3-astra` ID at `max` for the maximum Codex tier.
+- Record the benchmark scores at the measured efforts and use the official
+  Standard rates, including the 272,000-token input threshold.
 
 ### v5.12.0 — December model choices
 

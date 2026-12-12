@@ -1,4 +1,4 @@
-# Cost Rates - AI Consultants v5.12.0
+# Cost Rates - AI Consultants v5.13.0
 
 This page documents the per-token rates used by the cost tracking system.
 
@@ -32,7 +32,7 @@ models programmatically.
 | gemini-3.8-flash-low | Explicit opt-in | $0.00075 | Gemini (CLI smoke passed; API-equivalent estimate; promotional through 2026-12-31) |
 | gemini-3.8-flash-medium | CLI opt-in | $0.00075 | Gemini (agy CLI; promotional through 2026-12-31) |
 | gemini-3.8-flash | API opt-in | $0.00075 | Gemini API (promotional through 2026-12-31; offline-tested) |
-| gpt-6-astra | Maximum | $0.010 | Codex |
+| gpt-6.3-astra | Maximum | $0.008 | Codex |
 | gpt-6.1-sol | Default/Premium/Standard | $0.002 | Codex |
 | gpt-6.1-terra | Opt-in | $0.001 | Codex |
 | gpt-6-luna | Economy | $0.0001 | Codex |
@@ -70,7 +70,7 @@ models programmatically.
 | gemini-3.8-flash-low | Explicit opt-in | $0.00375 | Gemini (CLI smoke passed; API-equivalent estimate; promotional through 2026-12-31) |
 | gemini-3.8-flash-medium | CLI opt-in | $0.00375 | Gemini (agy CLI; promotional through 2026-12-31) |
 | gemini-3.8-flash | API opt-in | $0.00375 | Gemini API (promotional through 2026-12-31; offline-tested) |
-| gpt-6-astra | Maximum | $0.050 | Codex |
+| gpt-6.3-astra | Maximum | $0.040 | Codex |
 | gpt-6.1-sol | Default/Premium/Standard | $0.010 | Codex |
 | gpt-6.1-terra | Opt-in | $0.005 | Codex |
 | gpt-6-luna | Economy | $0.0005 | Codex |

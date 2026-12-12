@@ -23,12 +23,12 @@ done
 [[ -z $(resolve_codex_effort gpt-6-luna '') ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
 [[ $(resolve_codex_effort gpt-6-luna max) == max ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
 if resolve_codex_effort gpt-6-luna minimal >/dev/null 2>&1; then exit 1; fi
-[[ $(get_model_for_tier codex maximum) == gpt-6-astra ]] || exit 1
+[[ $(get_model_for_tier codex maximum) == gpt-6.3-astra ]] || exit 1
 [[ $(get_model_for_tier codex premium) == gpt-6.1-sol ]] || exit 1
 [[ "$CODEX_MODEL" == gpt-6.1-sol ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
 [[ $(get_model_for_tier codex standard) == gpt-6.1-sol ]] || exit 1
 [[ $(get_model_for_tier codex economy) == gpt-6-luna ]] || exit 1
-jq -e '.model_tiers.maximum.codex == "gpt-6-astra" and .model_tiers.premium.codex == "gpt-6.1-sol" and .model_tiers.standard.codex == "gpt-6.1-sol" and .model_tiers.economy.codex == "gpt-6-luna"' "$SCRIPT_DIR/../docs/cost_rates.json" >/dev/null || exit 1
+jq -e '.model_tiers.maximum.codex == "gpt-6.3-astra" and .model_tiers.premium.codex == "gpt-6.1-sol" and .model_tiers.standard.codex == "gpt-6.1-sol" and .model_tiers.economy.codex == "gpt-6-luna"' "$SCRIPT_DIR/../docs/cost_rates.json" >/dev/null || exit 1
 for tier in maximum economy premium standard maximum economy; do
     unset CODEX_REASONING_EFFORT
     apply_model_tier "$tier"
@@ -47,6 +47,9 @@ build_openai_request hello grok-4.7 4096 high | jq -e '.max_tokens == 4096 and (
 [[ $(estimate_query_cost gpt-6.1-sol 273000 1000) == 1.107000 ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
 [[ $(estimate_query_cost gpt-6-luna 272000 1000) == 0.027700 ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
 [[ $(estimate_query_cost gpt-6-luna 273000 1000) == 0.055350 ]] || { printf "Astra assertion failed at line %s\n" "$LINENO" >&2; exit 1; }
+build_codex_request hello gpt-6.3-astra 16384 max | jq -e '.model == "gpt-6.3-astra" and .reasoning_effort == "max" and .max_completion_tokens == 16384' >/dev/null
+[[ $(estimate_query_cost gpt-6.3-astra 272000 1000) == 2.216000 ]] || exit 1
+[[ $(estimate_query_cost gpt-6.3-astra 273000 1000) == 4.428000 ]] || exit 1
 # Terra is opt-in: its transport default stays unset and API none is valid.
 [[ -z $(resolve_codex_effort gpt-6.1-terra '') ]] || exit 1
 build_codex_request hello gpt-6.1-terra 4096 none | jq -e '.model == "gpt-6.1-terra" and .reasoning_effort == "none" and .max_completion_tokens == 4096 and (has("max_tokens")|not)' >/dev/null
@@ -70,7 +73,7 @@ mkdir -p "$TMP/bin"
 printf '#!/bin/bash\n: > "$DISPATCH_FILE"\nexit 99\n' > "$TMP/bin/curl"
 chmod +x "$TMP/bin/curl"
 for effort in none minimal; do
-  for gpt6 in gpt-6-astra gpt-6.1-sol gpt-6.1-terra; do
+  for gpt6 in gpt-6-astra gpt-6.3-astra gpt-6.1-sol gpt-6.1-terra; do
     [[ "$gpt6" == gpt-6.1-terra && "$effort" == none ]] && continue
     rc=0
     rm -f "$TMP/dispatched"

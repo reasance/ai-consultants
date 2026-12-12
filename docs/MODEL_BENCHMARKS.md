@@ -1,9 +1,14 @@
 # Model reference: Artificial Analysis Intelligence Index v5.0.2
 
-Generated from controller-models; snapshot 2026-12-07. Each score belongs to its measured effort and benchmark revision.
+Generated from controller-models; snapshot 2026-12-12. Each score belongs to its measured effort and benchmark revision.
 
 | Model | Measured effort | Index v5.0.2 | AA USD/task | Serving evidence |
 |---|---|---:|---:|---|
+| GPT-6.3 Astra | max | 64 | $6.13 | registered transports |
+| GPT-6.3 Astra | xhigh | 62 | $2.74 | registered transports |
+| GPT-6.3 Astra | high | 61 | $1.95 | registered transports |
+| GPT-6.3 Astra | medium | 57 | $1.01 | registered transports |
+| GPT-6.3 Astra | low | 43 | $0.39 | registered transports |
 | Claude Fable 5.2 | max | 64.8 | $26.54 | API / Claude Code >=2.1.321 |
 | Claude Fable 5.2 | xhigh | 62.2 | $14.83 | API / Claude Code >=2.1.321 |
 | Claude Fable 5.2 | high | 61.9 | $9.08 | API / Claude Code >=2.1.321 |

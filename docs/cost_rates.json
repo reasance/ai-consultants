@@ -1,6 +1,6 @@
 {
-  "version": "5.12.0",
-  "updated": "2026-12-07",
+  "version": "5.13.0",
+  "updated": "2026-12-12",
   "models": {
     "_comment_units": "All rates are USD per 1,000 tokens (per-1K). lib/costs.sh computes cost as (token_count / 1000) * rate, so every value here MUST be a per-1K rate = (provider $/1M price) / 1000. Do NOT paste $/MTok figures directly.",
     "_comment_scope": "Current models only (5.5.0). Superseded models are listed in retired_models with their replacement; configure migrates them and the runtime warns. A model absent from this table is reported as unpriced, never priced at a guessed rate. Rates are official list prices, Verified 2026-10-24.",
@@ -260,6 +260,12 @@
       "provider": "OpenAI",
       "notes": "Standard API list rate ($0.10/$0.50 per 1M). Verified 2026-10-25 (https://developers.openai.com/api/docs/pricing)."
     },
+    "gpt-6.3-astra": {
+      "input": 0.008,
+      "output": 0.04,
+      "provider": "OpenAI",
+      "notes": "Standard API list rate ($8/$40 per 1M). Standard USD per million tokens. Cached input $0.40, or $0.80 above 272000 input tokens. Long-context rates apply to the entire request. Above 272K input tokens: $16/$60. Verified 2026-12-12 (https://developers.openai.com/api/docs/pricing)."
+    },
     "mistral-large-4": {
       "input": 0.00136,
       "output": 0.00418,
@@ -486,7 +492,7 @@
     "maximum": {
       "claude": "claude-fable-5-2",
       "gemini": "gemini-4-hydrogen-xhigh",
-      "codex": "gpt-6-astra",
+      "codex": "gpt-6.3-astra",
       "mistral": "mistral-medium-3.5",
       "deepseek": "deepseek-flash",
       "glm": "glm-5.3",
@@ -591,7 +597,8 @@
   },
   "opt_in_targets": {
     "codex": [
-      "gpt-6.1-terra"
+      "gpt-6.1-terra",
+      "gpt-6-astra"
     ],
     "gemini_cli": [
       "gemini-4-neon-high",
