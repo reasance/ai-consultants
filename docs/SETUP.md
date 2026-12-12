@@ -905,7 +905,7 @@ participants separately. A missing or conflicting content model remains
 completion is required even when partial response text or billing is available.
 
 Codex defaults to `gpt-6.1-sol` (default and premium); `max_quality` selects
-`gpt-6-astra`, standard also selects `gpt-6.1-sol` (there is no GPT-6 mid
+`gpt-6.3-astra` at max, standard also selects `gpt-6.1-sol` (there is no GPT-6 mid
 model, and Sol costs less than GPT-5.6 Terra did), and economy selects `gpt-6-luna`.
 GPT-6.1 Sol is close to Astra on agentic coding at one fifth of its token price.
 Configure migrates exact unpinned persisted `gpt-5.5`, `gpt-5.6-sol` and
@@ -927,8 +927,8 @@ A CLI `-m` selection remains `requested-only`, not provider attestation.
 
 [GPT-6.1 Sol Standard pricing](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
 is $2/M input and $10/M output;
-[Astra Standard pricing](https://developers.openai.com/api/docs/models/gpt-6-astra)
-is $10/M input and $50/M output. For both, more than 272K input tokens doubles
+[Astra 6.3 Standard pricing](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+is $8/M input and $40/M output. For both, more than 272K input tokens doubles
 input and multiplies output by 1.5 for the whole request. Reported cost is an estimate
 unless a provider cost is supplied: cache writes, cached-input discounts and
 service processing rates can change the invoice.

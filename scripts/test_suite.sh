@@ -1474,7 +1474,7 @@ test_model_for_tier() {
     assert_equals "kimi-code/k3.1-pro"     "$(get_model_for_tier "kimi" "economy")"    "kimi economy is K3.1 Pro"
     # Codex / Gemini tier refresh (Aug 2026)
     assert_equals "gpt-6.1-sol"           "$(get_model_for_tier "codex" "premium")"    "codex premium is gpt-6.1-sol"
-    assert_equals "gpt-6-astra"           "$(get_model_for_tier "codex" "maximum")"    "codex maximum stays gpt-6-astra"
+    assert_equals "gpt-6.3-astra"         "$(get_model_for_tier "codex" "maximum")"    "codex maximum selects GPT-6.3 Astra"
     assert_equals "gpt-6.1-sol"           "$(get_model_for_tier "codex" "standard")"   "codex standard is gpt-6.1-sol"
     assert_equals "gpt-6-luna"            "$(get_model_for_tier "codex" "economy")"    "codex economy is gpt-6-luna"
     assert_equals "deepseek-flash"     "$(get_model_for_tier "deepseek" "standard")" "deepseek standard is deepseek-flash"

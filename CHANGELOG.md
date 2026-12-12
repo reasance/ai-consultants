@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 For longer-form release notes (rationale, upgrade guides, performance numbers), see `docs/releases/v<VERSION>.md`.
 
+## [5.13.0] - 2026-12-12
+
+### Changed
+
+- Use GPT-6.3 Astra at max effort in the maximum Codex tier on CLI and API.
+- Record its fixed-effort benchmarks and the Standard token rates for short and long requests.
+
 ## [5.12.0] - 2026-12-07
 
 ### Added

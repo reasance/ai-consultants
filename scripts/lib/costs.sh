@@ -130,6 +130,7 @@ _builtin_rate() {
         gpt-6.1-sol) pair="0.002 0.01" ;;
         gpt-6.1-terra) pair="0.001 0.005" ;;
         gpt-6-luna) pair="0.0001 0.0005" ;;
+        gpt-6.3-astra) pair="0.008 0.04" ;;
         mistral-large-4|mistral-large-4-0) pair="0.00136 0.00418" ;;
         mistral-medium-3.5|mistral-medium-3-5) pair="0.0015 0.0075" ;;
         mistral-small-2603) pair="0.00015 0.0006" ;;
@@ -245,7 +246,7 @@ estimate_query_cost() {
     output_rate=$(get_output_cost_per_1k "$model")
 
     # Long-context multiplier applies to the entire request, not only excess.
-    if [[ ( "$model" == gpt-6-astra || "$model" == gpt-6.1-sol || "$model" == gpt-6.1-terra || "$model" == gpt-6-luna ) && "$input_tokens" -gt 272000 ]]; then
+    if [[ ( "$model" == gpt-6-astra || "$model" == gpt-6.3-astra || "$model" == gpt-6.1-sol || "$model" == gpt-6.1-terra || "$model" == gpt-6-luna ) && "$input_tokens" -gt 272000 ]]; then
         input_rate=$(echo "scale=6; $input_rate * 2" | bc)
         output_rate=$(echo "scale=6; $output_rate * 1.5" | bc)
     fi
@@ -463,7 +464,7 @@ format_cost_caveats() {
 
         local model seen item
         model=$(_billing_model_for_response "$f")
-        if [[ "$model" == gpt-6-astra || "$model" == gpt-6.1-sol || "$model" == gpt-6.1-terra || "$model" == gpt-6-luna ]] && ! jq -e '.metadata.provider_cost_usd | numbers' "$f" >/dev/null 2>&1; then
+        if [[ "$model" == gpt-6-astra || "$model" == gpt-6.3-astra || "$model" == gpt-6.1-sol || "$model" == gpt-6.1-terra || "$model" == gpt-6-luna ]] && ! jq -e '.metadata.provider_cost_usd | numbers' "$f" >/dev/null 2>&1; then
             astra_estimate=1
         fi
         case "$model" in
@@ -513,7 +514,7 @@ format_cost_caveats() {
         parts="${parts:+$parts; }$unknown contributed no token data"
     fi
     if [[ $astra_estimate -eq 1 ]]; then
-        parts="${parts:+$parts; }GPT-6 Astra/6.1 Sol/6.1 Terra/Luna cost estimated at Standard rates (incl. long-context pricing); cache/service adjustments excluded, not an invoice"
+        parts="${parts:+$parts; }GPT-6 Astra/6.3 Astra/6.1 Sol/6.1 Terra/Luna cost estimated at Standard rates (incl. long-context pricing); cache/service adjustments excluded, not an invoice"
     fi
     if [[ $deepseek_flash_estimate -eq 1 ]]; then
         parts="${parts:+$parts; }DeepSeek Flash cost estimated at peak cache-miss rates; off-peak/cache discounts excluded, not an invoice"

@@ -266,7 +266,7 @@ GEMINI_MODEL=gemini-4-hydrogen-xhigh # premium; exact agy ID
 GEMINI_API_MODEL=gemini-4-hydrogen   # API only; explicit tier thinking level
 GEMINI_API_MAX_TOKENS=32768           # API thinking + visible output
 GEMINI_FRONTIER_CLI_MODEL=             # optional Carbon maximum; CLI-only
-CODEX_MODEL=gpt-6.1-sol    # max_quality uses gpt-6-astra
+CODEX_MODEL=gpt-6.1-sol    # max_quality uses gpt-6.3-astra
 CODEX_API_MAX_TOKENS=16384
 CLAUDE_MODEL=claude-fable-5-2
 # Matching Claude tier defaults: Fable 5.2/max, Fable 5.2/high, Opus 5.5/medium.
