@@ -522,8 +522,8 @@ and cannot support a comprehensive coverage claim.
 | Consultant | `max_quality` | Premium | Standard | Economy |
 |------------|---------------|---------|----------|---------|
 | Claude | claude-opus-5-5 | claude-opus-5-5 | claude-opus-5-5 | claude-haiku-5-5 |
-| Gemini CLI | gemini-4-argon-high | gemini-4-argon-high | gemini-3.8-flash-high | gemini-3.8-flash-low |
-| Gemini API | gemini-4-argon | gemini-4-argon | gemini-3.8-flash | gemini-3.8-flash |
+| Gemini CLI | gemini-helium-xhigh | gemini-helium-xhigh | gemini-helium-high | gemini-helium-medium |
+| Gemini API | gemini-helium | gemini-helium | gemini-helium | gemini-helium |
 | Codex | gpt-6.3-astra | gpt-6.1-sol | gpt-6.1-sol | gpt-6-luna |
 | Mistral CLI | mistral-medium-3.5 | mistral-medium-3.5 | mistral-medium-3.5 | mistral-medium-3.5 |
 | Mistral API | mistral-large-4 | mistral-large-4 | mistral-large-4 | mistral-large-4 |
@@ -565,9 +565,9 @@ Code 1.4.12, Muse Wonder, 2026-10-24) returned a structured persona answer in
 12 s with requested-only identity and estimated tokens; the API transport is
 offline-tested.
 
-Google tiers now use Hydrogen: medium for economy, high for standard, and
+Google tiers now use Helium: medium for economy, high for standard, and
 xhigh for premium and the default maximum. The CLI uses the exact level ID
-from `agy models`; the API uses `gemini-4-hydrogen` with an explicit tier
+from `agy models`; the API uses `gemini-helium` with an explicit tier
 thinking level. Flash and Argon remain selectable, and current personal pins
 are preserved. For an eligible Ultra/Enterprise account, explicitly opt into
 Carbon/high for maximum with `GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high`
@@ -903,5 +903,5 @@ Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 <!-- BEGIN controller-models: benchmark-reference -->
 ## Model benchmarks and availability
 
-[Current v5.0.2 reference](docs/MODEL_BENCHMARKS.md): Qwen4 Max, Fable 5.2 and Carbon scores, provider contracts and integration choices. Carbon is optional via agy; agy selections use exact inventory checks; Carbon needs Ultra/Enterprise.
+[Current v5.1 reference](docs/MODEL_BENCHMARKS.md): Helium, DeepSeek Flash 1214, Mistral 5 and Glimmer 1.5 scores, provider contracts and integration choices. Carbon is optional via agy; agy selections use exact inventory checks; Carbon needs Ultra/Enterprise.
 <!-- END controller-models: benchmark-reference -->

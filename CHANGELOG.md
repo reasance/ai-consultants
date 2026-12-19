@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 For longer-form release notes (rationale, upgrade guides, performance numbers), see `docs/releases/v<VERSION>.md`.
 
+## [Unreleased]
+
+- Use Gemini Helium for Google tiers and migrate managed Hydrogen defaults.
+- Add the Mistral 5 Flash and Nano API rates and update the AA v5.1 reference with DeepSeek Flash 1214 and Muse Glimmer 1.5.
+
 ## [5.13.0] - 2026-12-12
 
 ### Changed

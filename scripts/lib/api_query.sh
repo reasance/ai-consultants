@@ -97,16 +97,23 @@ run_api_mode_query() {
             # before spending a request when Google receives an unsupported level.
             local google_thinking_level=""
             case "$model" in
-                gemini-3.8-flash|gemini-4-argon|gemini-4-hydrogen|gemini-4-neon)
+                gemini-3.8-flash|gemini-4-argon|gemini-4-hydrogen|gemini-4-neon|gemini-helium)
                     if [[ -n "$effort" ]]; then
                         case "$effort" in
                             low|medium|high) google_thinking_level="$effort" ;;
+                            minimal)
+                                if [[ "$model" != gemini-helium ]]; then
+                                    log_error "[$consultant_name] minimal requires Gemini Helium"
+                                    return 1
+                                fi
+                                google_thinking_level=minimal
+                                ;;
                             xhigh)
-                                if [[ "$model" == gemini-4-hydrogen || "$model" == gemini-4-neon ]]; then google_thinking_level=xhigh;
-                                else log_error "[$consultant_name] xhigh is only supported by Hydrogen and Neon"; return 1; fi
+                                if [[ "$model" == gemini-helium || "$model" == gemini-4-hydrogen || "$model" == gemini-4-neon ]]; then google_thinking_level=xhigh;
+                                else log_error "[$consultant_name] xhigh is only supported by Helium, Hydrogen and Neon"; return 1; fi
                                 ;;
                             *)
-                                log_error "[$consultant_name] $effort_var=$effort is unsupported for $model on the 'google_ai' wire format (expected low|medium|high; Hydrogen and Neon also support xhigh)"
+                                log_error "[$consultant_name] $effort_var=$effort is unsupported for $model on the 'google_ai' wire format (expected low|medium|high; Helium, Hydrogen and Neon also support xhigh)"
                                 return 1
                                 ;;
                         esac
@@ -118,7 +125,7 @@ run_api_mode_query() {
                     ;;
                 *)
                     if [[ -n "$effort" ]]; then
-                        log_warn "[$consultant_name] $effort_var is only transported to Gemini 3.8 Flash, 4 Argon, 4 Hydrogen and 4 Neon on the 'google_ai' wire format and is ignored for $model."
+                        log_warn "[$consultant_name] $effort_var is only transported to Gemini 3.8 Flash, 4 Argon, 4 Hydrogen, 4 Neon and Helium on the 'google_ai' wire format and is ignored for $model."
                     fi
                     ;;
             esac
@@ -130,8 +137,8 @@ run_api_mode_query() {
                 log_error "[$consultant_name] $max_tokens_var must be a positive integer (got: $api_max_tokens)"
                 return 1
             fi
-            if [[ "$model" == gemini-4-neon ]] && (( ${#api_max_tokens} > 5 || api_max_tokens > 65536 )); then
-                log_error "[$consultant_name] $max_tokens_var exceeds Neon's synchronous API limit of 65536"
+            if [[ "$model" == gemini-4-neon || "$model" == gemini-helium ]] && (( ${#api_max_tokens} > 5 || api_max_tokens > 65536 )); then
+                log_error "[$consultant_name] $max_tokens_var exceeds the model's synchronous API limit of 65536"
                 return 1
             fi
             request_body=$(build_google_ai_request "$query" "$google_thinking_level" "$api_max_tokens")

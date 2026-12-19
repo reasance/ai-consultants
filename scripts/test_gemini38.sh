@@ -9,13 +9,13 @@ unset GEMINI_MODEL GEMINI_API_MODEL GEMINI_REASONING_EFFORT GEMINI_FRONTIER_CLI_
 source "$SCRIPT_DIR/lib/common.sh"
 source "$SCRIPT_DIR/lib/costs.sh"
 source "$SCRIPT_DIR/lib/api.sh"
-[[ "$GEMINI_MODEL" == gemini-4-hydrogen-xhigh && "$GEMINI_API_MODEL" == gemini-4-hydrogen \
+[[ "$GEMINI_MODEL" == gemini-helium-xhigh && "$GEMINI_API_MODEL" == gemini-helium \
     && "$GEMINI_API_MAX_TOKENS" == 32768 ]] || exit 1
 for tier in maximum premium standard economy; do
     case "$tier" in
-        maximum|premium) expected=gemini-4-hydrogen-xhigh; expected_api=gemini-4-hydrogen ;;
-        standard) expected=gemini-4-hydrogen-high; expected_api=gemini-4-hydrogen ;;
-        economy) expected=gemini-4-hydrogen-medium; expected_api=gemini-4-hydrogen ;;
+        maximum|premium) expected=gemini-helium-xhigh; expected_api=gemini-helium ;;
+        standard) expected=gemini-helium-high; expected_api=gemini-helium ;;
+        economy) expected=gemini-helium-medium; expected_api=gemini-helium ;;
     esac
     [[ $(get_model_for_tier gemini "$tier" api) == "$expected_api" ]] || exit 1
     [[ $(get_model_for_tier gemini "$tier" cli) == "$expected" ]] || exit 1
@@ -44,7 +44,7 @@ for model in gemini-4-argon-high gemini-4-argon-medium gemini-4-argon-low \
 done
 printf '%s\n' '{"consultant":"Gemini","model":"gemini-4-argon-high","response":{"summary":"ok"},"metadata":{"tokens_source":"estimated"}}' > "$TMP/responses/gemini.json"
 [[ $(format_cost_caveats "$TMP/responses") == *'Gemini 4 Argon list-rate'* ]] || exit 1
-printf '%s\n' 'Hydrogen tiers, Carbon CLI maximum and preserved legacy prices passed'
+printf '%s\n' 'Helium tiers, Carbon CLI maximum and preserved legacy prices passed'
 
 # CLI-only maximum opt-in is explicit and does not leak into other tiers.
 GEMINI_USE_API=false GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high bash -c '
@@ -53,7 +53,7 @@ GEMINI_USE_API=false GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high bash -c '
     [[ "$GEMINI_MODEL" == gemini-4-carbon-high ]]
     [[ $(get_effort_for_tier gemini maximum) == high ]]
     apply_model_tier standard
-    [[ "$GEMINI_MODEL" == gemini-4-hydrogen-high ]]
+    [[ "$GEMINI_MODEL" == gemini-helium-high ]]
 ' _ "$SCRIPT_DIR"
 if GEMINI_USE_API=true GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high bash -c '
     source "$1/lib/common.sh"; apply_model_tier maximum

@@ -561,7 +561,7 @@ test_catalog_default_migrations_and_pins() {
         'GROK_MODEL=grok-4.5' > "$cfg/.env"
     run_clean_configure "$cfg" --force >/dev/null 2>&1
     assert_eq qwen4-max "$(read_env "$cfg/.env" QWEN3_MODEL)" "managed Qwen default migrates to Qwen4"
-    assert_eq gemini-4-hydrogen-xhigh "$(read_env "$cfg/.env" GEMINI_MODEL)" "managed Gemini CLI default migrates"
+    assert_eq gemini-helium-xhigh "$(read_env "$cfg/.env" GEMINI_MODEL)" "managed Gemini CLI default migrates"
     assert_eq mistral-large-4 "$(read_env "$cfg/.env" MISTRAL_MODEL)" "managed Mistral API default migrates to Large 4"
     assert_eq mistral-medium-3.5 "$(read_env "$cfg/.env" MISTRAL_CLI_MODEL)" "new Mistral CLI field is populated"
     assert_eq "0" "$(grep -c '^CURSOR_CMD=' "$cfg/.env" || true)" "removed Cursor command is dropped"
@@ -725,7 +725,7 @@ test_gemini38_migration() {
             printf 'GEMINI_MODEL="Gemini 3.7 Flash (%s)"%s\n' "$level" "$marker" > "$cfg/.env"
             run_clean_configure "$cfg" --force >/dev/null 2>&1
             expected=gemini-3.8-flash-low
-            [[ "$level" == Low ]] || expected=gemini-4-hydrogen-xhigh
+            [[ "$level" == Low ]] || expected=gemini-helium-xhigh
             [[ "$marker" != *pin* ]] || expected="gemini-3.8-flash-$(printf '%s' "$level" | tr '[:upper:]' '[:lower:]')"
             assert_eq "$expected" "$(read_env "$cfg/.env" GEMINI_MODEL)" "Gemini $level migration respects pin state"
             run_clean_configure "$cfg" --force >/dev/null 2>&1
@@ -740,7 +740,18 @@ test_gemini38_migration() {
     run_clean_configure "$cfg" --force --set 'GEMINI_MODEL=Gemini 3.8 Flash (Medium)' >/dev/null 2>&1
     run_clean_configure "$cfg" --force >/dev/null 2>&1
     assert_eq 'Gemini 3.8 Flash (Medium)' "$(read_env "$cfg/.env" GEMINI_MODEL)" "Gemini Medium remains an explicit choice"
-    assert_eq gemini-4-hydrogen "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "new Gemini API default is Hydrogen"
+    assert_eq gemini-helium "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "new Gemini API default is Helium"
+
+    for marker in '' ' # ai-consultants:default' ' # ai-consultants:pin'; do
+        cfg="$TMP/helium-upgrade-${#marker}"
+        mkdir -p "$cfg"
+        printf 'GEMINI_MODEL=gemini-4-hydrogen-xhigh%s\nGEMINI_API_MODEL=gemini-4-hydrogen%s\n' "$marker" "$marker" > "$cfg/.env"
+        run_clean_configure "$cfg" --force >/dev/null 2>&1
+        expected=gemini-4-hydrogen
+        [[ "$marker" != *default* ]] || expected=gemini-helium
+        assert_eq "$expected-xhigh" "$(read_env "$cfg/.env" GEMINI_MODEL)" "only managed Hydrogen CLI defaults migrate"
+        assert_eq "$expected" "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "only managed Hydrogen API defaults migrate"
+    done
 
     # The 5.1.2 defaults move to Argon unless pinned; Flash Low stays economy.
     for marker in '' ' # ai-consultants:default' ' # ai-consultants:pin'; do
@@ -752,11 +763,11 @@ test_gemini38_migration() {
             assert_eq gemini-4-argon "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "a pinned retired Gemini API ID moves to Argon"
         else
             if [[ "$marker" == *default* ]]; then
-                assert_eq gemini-4-hydrogen-xhigh "$(read_env "$cfg/.env" GEMINI_MODEL)" "marked Gemini default follows Hydrogen"
+                assert_eq gemini-helium-xhigh "$(read_env "$cfg/.env" GEMINI_MODEL)" "marked Gemini default follows Helium"
             else
                 assert_eq "Gemini 3.8 Flash (High)" "$(read_env "$cfg/.env" GEMINI_MODEL)" "unmarked current Gemini choice is preserved"
             fi
-            assert_eq gemini-4-hydrogen "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "legacy managed API default follows Hydrogen"
+            assert_eq gemini-helium "$(read_env "$cfg/.env" GEMINI_API_MODEL)" "legacy managed API default follows Helium"
             assert_contains "$(grep '^GEMINI_API_MODEL=' "$cfg/.env")" "# ai-consultants:default" "Gemini API migration records managed provenance"
         fi
     done

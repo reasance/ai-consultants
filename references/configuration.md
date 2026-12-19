@@ -262,8 +262,8 @@ ENABLE_META=false
 ### Model Overrides
 
 ```bash
-GEMINI_MODEL=gemini-4-hydrogen-xhigh # premium; exact agy ID
-GEMINI_API_MODEL=gemini-4-hydrogen   # API only; explicit tier thinking level
+GEMINI_MODEL=gemini-helium-xhigh # premium; exact agy ID
+GEMINI_API_MODEL=gemini-helium   # API only; explicit tier thinking level
 GEMINI_API_MAX_TOKENS=32768           # API thinking + visible output
 GEMINI_FRONTIER_CLI_MODEL=             # optional Carbon maximum; CLI-only
 CODEX_MODEL=gpt-6.1-sol    # max_quality uses gpt-6.3-astra
@@ -394,7 +394,7 @@ listing is not an access check. Mistral Large 3 is retired. The official API
 IDs `mistral-medium-3-5` and `mistral-small-2603` remain catalogued opt-ins
 until an authenticated API smoke passes in this project.
 
-Hydrogen is the Google default: xhigh for premium and default maximum,
+Helium is the Google default: xhigh for premium and default maximum,
 high for standard and medium for economy. CLI and API keep separate IDs.
 Carbon is an explicit CLI-only maximum option on eligible accounts, controlled
 by `GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high` with `GEMINI_USE_API=false`.

@@ -23,7 +23,9 @@ models programmatically.
 
 | Model | Tier | Cost/1K | Consultant |
 |-------|------|---------|------------|
-| gemini-4-hydrogen / level IDs | Default Google tiers | $0.0015 | Gemini (API-equivalent CLI estimate) |
+| gemini-helium / level IDs | Default Google tiers | $0.0015 | Gemini (API-equivalent CLI estimate) |
+| mistral-5-flash | Optional | $0.00021 | Mistral API preview |
+| mistral-5-nano | Optional | $0.000105 | Mistral API preview |
 | gemini-4-carbon / level IDs | Explicit CLI frontier option | $0.004 | Gemini (conservative list estimate; eligible account required) |
 | gemini-4-argon-high | Explicit opt-in | $0.004 | Gemini (CLI smoke passed; API-equivalent list-rate estimate) |
 | gemini-4-argon-medium, gemini-4-argon-low | CLI opt-in | $0.004 | Gemini (agy CLI; API-equivalent list-rate estimate) |
@@ -61,7 +63,9 @@ models programmatically.
 
 | Model | Tier | Cost/1K | Consultant |
 |-------|------|---------|------------|
-| gemini-4-hydrogen / level IDs | Default Google tiers | $0.0075 | Gemini (thinking included) |
+| gemini-helium / level IDs | Default Google tiers | $0.0075 | Gemini (thinking included) |
+| mistral-5-flash | Optional | $0.00060 | Mistral API preview |
+| mistral-5-nano | Optional | $0.00030 | Mistral API preview |
 | gemini-4-carbon / level IDs | Explicit CLI frontier option | $0.020 | Gemini (conservative list estimate) |
 | gemini-4-argon-high | Explicit opt-in | $0.020 | Gemini (CLI smoke passed; API-equivalent list-rate estimate) |
 | gemini-4-argon-medium, gemini-4-argon-low | CLI opt-in | $0.020 | Gemini (agy CLI; API-equivalent list-rate estimate) |
@@ -269,7 +273,7 @@ and [Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview).
 ## Gemini 4 Argon
 
 `gemini-4-argon-high` on `agy` and `gemini-4-argon` on the API remain
-explicit opt-in choices. Current Google tiers use Hydrogen; optional Carbon
+explicit opt-in choices. Current Google tiers use Helium; optional Carbon
 maximum is CLI-only. Google lists Argon at $4/M input and $20/M
 output, with an introductory $2/M and $10/M through 2026-11-30. The estimator
 uses the list rate so budgets fail safe; thinking tokens bill as output, and
@@ -287,8 +291,8 @@ API-equivalent rate: $0.75/M input, $3.75/M output through 2026-12-31. Standard
 rates from 2027-01-01 are $1.50/M input and $7.50/M output; the static catalog
 must be refreshed at expiry. Cache, service-tier and subscription adjustments
 are excluded: a CLI estimate is not a subscription invoice. Flash and Argon remain
-explicit choices. Current Google standard/economy tiers use Hydrogen with
-high/medium thinking; premium and default maximum use Hydrogen/xhigh.
+explicit choices. Current Google standard/economy tiers use Helium with
+high/medium thinking; premium and default maximum use Helium/xhigh.
 Source: [Google latest-model guide](https://ai.google.dev/gemini-api/docs/latest-model),
 checked 2026-09-27.
 

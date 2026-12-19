@@ -126,6 +126,7 @@ _builtin_rate() {
         gemini-4-carbon|gemini-4-carbon-low|gemini-4-carbon-medium|gemini-4-carbon-high|"gemini 4 carbon (low)"|"gemini 4 carbon (medium)"|"gemini 4 carbon (high)") pair="0.004 0.02" ;;
         gemini-4-hydrogen|gemini-4-hydrogen-low|gemini-4-hydrogen-medium|gemini-4-hydrogen-high|gemini-4-hydrogen-xhigh|"gemini 4 hydrogen (low)"|"gemini 4 hydrogen (medium)"|"gemini 4 hydrogen (high)"|"gemini 4 hydrogen (xhigh)") pair="0.0015 0.0075" ;;
         gemini-4-neon|gemini-4-neon-low|gemini-4-neon-medium|gemini-4-neon-high|gemini-4-neon-xhigh|"gemini 4 neon (low)"|"gemini 4 neon (medium)"|"gemini 4 neon (high)"|"gemini 4 neon (xhigh)") pair="0.003 0.015" ;;
+        gemini-helium|gemini-helium-low|gemini-helium-medium|gemini-helium-high|gemini-helium-xhigh|"gemini helium (low)"|"gemini helium (medium)"|"gemini helium (high)"|"gemini helium (xhigh)") pair="0.0015 0.0075" ;;
         gpt-6-astra) pair="0.01 0.05" ;;
         gpt-6.1-sol) pair="0.002 0.01" ;;
         gpt-6.1-terra) pair="0.001 0.005" ;;
@@ -134,6 +135,8 @@ _builtin_rate() {
         mistral-large-4|mistral-large-4-0) pair="0.00136 0.00418" ;;
         mistral-medium-3.5|mistral-medium-3-5) pair="0.0015 0.0075" ;;
         mistral-small-2603) pair="0.00015 0.0006" ;;
+        mistral-5-flash|mistral-5-0-flash) pair="0.00021 0.0006" ;;
+        mistral-5-nano|mistral-5-0-nano) pair="0.000105 0.0003" ;;
         deepseek-flash) pair="0.0003 0.0012" ;;
         deepseek-v4-pro) pair="0.00132 0.00396" ;;
         grok-4.7) pair="0.002 0.006" ;;

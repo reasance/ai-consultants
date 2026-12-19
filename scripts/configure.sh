@@ -350,7 +350,7 @@ esac
 case "$(read_value "$WORK_FILE" GEMINI_MODEL 2>/dev/null || true)" in
     'Gemini 3.1 Pro (High)'|'Gemini 3.7 Flash (High)')
         if ! has_value_marker "$WORK_FILE" GEMINI_MODEL "$PIN_MARKER"; then
-            set_value GEMINI_MODEL "gemini-4-hydrogen-xhigh $DEFAULT_MARKER"
+            set_value GEMINI_MODEL "gemini-helium-xhigh $DEFAULT_MARKER"
         fi ;;
     'Gemini 3.7 Flash (Low)')
         if ! has_value_marker "$WORK_FILE" GEMINI_MODEL "$PIN_MARKER"; then
@@ -359,19 +359,19 @@ case "$(read_value "$WORK_FILE" GEMINI_MODEL 2>/dev/null || true)" in
 esac
 if [[ "$(read_value "$WORK_FILE" GEMINI_API_MODEL 2>/dev/null || true)" == gemini-3.1-pro-preview ]] \
     && ! has_value_marker "$WORK_FILE" GEMINI_API_MODEL "$PIN_MARKER"; then
-    set_value GEMINI_API_MODEL "gemini-4-hydrogen $DEFAULT_MARKER"
+    set_value GEMINI_API_MODEL "gemini-helium $DEFAULT_MARKER"
 fi
 
 # Current unmarked/pinned Gemini choices are user-owned. Only marked defaults
-# follow the new Hydrogen premium target. Retired models migrate below.
+# follow the new Helium premium target. Retired models migrate below.
 for gemini_key in GEMINI_MODEL GEMINI_API_MODEL; do
     if has_value_marker "$WORK_FILE" "$gemini_key" "$DEFAULT_MARKER" \
         && ! has_value_marker "$WORK_FILE" "$gemini_key" "$PIN_MARKER"; then
         case "$gemini_key:$(read_value "$WORK_FILE" "$gemini_key" 2>/dev/null || true)" in
-            GEMINI_MODEL:gemini-4-argon-high|GEMINI_MODEL:gemini-3.8-flash-high|            GEMINI_MODEL:'Gemini 4 Argon (High)'|GEMINI_MODEL:'Gemini 3.8 Flash (High)')
-                set_value GEMINI_MODEL "gemini-4-hydrogen-xhigh $DEFAULT_MARKER" ;;
-            GEMINI_API_MODEL:gemini-4-argon|GEMINI_API_MODEL:gemini-3.8-flash)
-                set_value GEMINI_API_MODEL "gemini-4-hydrogen $DEFAULT_MARKER" ;;
+            GEMINI_MODEL:gemini-4-hydrogen-xhigh|GEMINI_MODEL:gemini-4-argon-high|GEMINI_MODEL:gemini-3.8-flash-high|            GEMINI_MODEL:'Gemini 4 Argon (High)'|GEMINI_MODEL:'Gemini 3.8 Flash (High)')
+                set_value GEMINI_MODEL "gemini-helium-xhigh $DEFAULT_MARKER" ;;
+            GEMINI_API_MODEL:gemini-4-hydrogen|GEMINI_API_MODEL:gemini-4-argon|GEMINI_API_MODEL:gemini-3.8-flash)
+                set_value GEMINI_API_MODEL "gemini-helium $DEFAULT_MARKER" ;;
         esac
     fi
 done

@@ -146,12 +146,12 @@ AGY_EXIT_GRACE_SECONDS="${AGY_EXIT_GRACE_SECONDS:-60}"
 # =============================================================================
 
 # CLI mode uses Antigravity (`agy`) with exact account-visible model IDs.
-GEMINI_MODEL="${GEMINI_MODEL:-gemini-4-hydrogen-xhigh}"
+GEMINI_MODEL="${GEMINI_MODEL:-gemini-helium-xhigh}"
 GEMINI_TIMEOUT_SECONDS="${GEMINI_TIMEOUT:-0}"
 GEMINI_CMD="${GEMINI_CMD:-agy}"
 # API mode (GEMINI_USE_API=true) talks to the Google AI generativelanguage
 # endpoint, which expects an API model ID, not an `agy` display name.
-GEMINI_API_MODEL="${GEMINI_API_MODEL:-gemini-4-hydrogen}"
+GEMINI_API_MODEL="${GEMINI_API_MODEL:-gemini-helium}"
 # Thinking tokens count toward this budget; Google advises at least
 # 32768, which is also its per-request non-streaming output cap.
 GEMINI_API_MAX_TOKENS="${GEMINI_API_MAX_TOKENS:-32768}"
@@ -699,7 +699,7 @@ get_model_for_tier() {
         maximum|max_quality|max-quality)
             case "$consultant" in
                 claude)   echo "claude-fable-5-2" ;;
-                gemini)   [[ "$transport" == "api" ]] && echo "gemini-4-hydrogen" || echo "gemini-4-hydrogen-xhigh" ;;
+                gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-xhigh" ;;
                 codex)    echo "gpt-6.3-astra" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
                 deepseek) echo "deepseek-flash" ;;
@@ -715,7 +715,7 @@ get_model_for_tier() {
         premium|max|best)
             case "$consultant" in
                 claude)   echo "claude-fable-5-2" ;;
-                gemini)   [[ "$transport" == "api" ]] && echo "gemini-4-hydrogen" || echo "gemini-4-hydrogen-xhigh" ;;
+                gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-xhigh" ;;
                 codex)    echo "gpt-6.1-sol" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
                 deepseek) echo "deepseek-flash" ;;
@@ -731,7 +731,7 @@ get_model_for_tier() {
         standard|medium|balanced)
             case "$consultant" in
                 claude)   echo "claude-opus-5-5" ;;
-                gemini)   [[ "$transport" == "api" ]] && echo "gemini-4-hydrogen" || echo "gemini-4-hydrogen-high" ;;
+                gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-high" ;;
                 codex)    echo "gpt-6.1-sol" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
                 deepseek) echo "deepseek-flash" ;;
@@ -747,7 +747,7 @@ get_model_for_tier() {
         economy|fast|quick)
             case "$consultant" in
                 claude)   echo "claude-haiku-5-5" ;;
-                gemini)   [[ "$transport" == "api" ]] && echo "gemini-4-hydrogen" || echo "gemini-4-hydrogen-medium" ;;
+                gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-medium" ;;
                 codex)    echo "gpt-6-luna" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
                 deepseek) echo "deepseek-flash" ;;

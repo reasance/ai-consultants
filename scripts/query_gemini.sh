@@ -8,10 +8,10 @@
 # Usage: ./query_gemini.sh "question" [context_file] [output_file]
 #
 # Environment variables:
-#   GEMINI_MODEL - agy model ID (default: gemini-4-hydrogen-xhigh; `agy models` lists them)
+#   GEMINI_MODEL - agy model ID (default: gemini-helium-xhigh; `agy models` lists them)
 #   GEMINI_TIMEOUT - Timeout in seconds (default: 180)
 #   GEMINI_USE_API - Use Google AI API mode instead of the agy CLI (default: false)
-#   GEMINI_API_MODEL - API model ID for API mode (default: gemini-4-hydrogen)
+#   GEMINI_API_MODEL - API model ID for API mode (default: gemini-helium)
 #   GEMINI_API_MAX_TOKENS - API output budget, thinking included (default: 32768)
 #   GEMINI_API_KEY - API key for API mode
 #   GEMINI_REASONING_EFFORT - Optional CLI reasoning effort
@@ -124,6 +124,10 @@ else
             exit_code=1
         else
             case "$GEMINI_MODEL:$cli_effort" in
+                gemini-helium-low:low|gemini-helium-medium:medium|gemini-helium-high:high|gemini-helium-xhigh:xhigh) ;;
+                gemini-helium*:*)
+                    log_error "[$CONSULTANT_NAME] Helium CLI model ID must match the selected effort: $GEMINI_MODEL / $cli_effort"
+                    effort_ok=false; exit_code=1 ;;
                 gemini-4-neon-low:low|gemini-4-neon-medium:medium|gemini-4-neon-high:high|gemini-4-neon-xhigh:xhigh) ;;
                 gemini-4-neon*:*)
                     log_error "[$CONSULTANT_NAME] Neon CLI model ID must match the selected effort: $GEMINI_MODEL / $cli_effort"
