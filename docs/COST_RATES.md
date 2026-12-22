@@ -1,4 +1,4 @@
-# Cost Rates - AI Consultants v5.13.0
+# Cost Rates - AI Consultants v5.14.0
 
 This page documents the per-token rates used by the cost tracking system.
 
@@ -23,7 +23,9 @@ models programmatically.
 
 | Model | Tier | Cost/1K | Consultant |
 |-------|------|---------|------------|
-| gemini-4-hydrogen / level IDs | Default Google tiers | $0.0015 | Gemini (API-equivalent CLI estimate) |
+| gemini-helium / level IDs | Default Google tiers | $0.0015 | Gemini (API-equivalent CLI estimate) |
+| mistral-5-flash | Optional | $0.00021 | Mistral API preview |
+| mistral-5-nano | Optional | $0.000105 | Mistral API preview |
 | gemini-4-carbon / level IDs | Explicit CLI frontier option | $0.004 | Gemini (conservative list estimate; eligible account required) |
 | gemini-4-argon-high | Explicit opt-in | $0.004 | Gemini (CLI smoke passed; API-equivalent list-rate estimate) |
 | gemini-4-argon-medium, gemini-4-argon-low | CLI opt-in | $0.004 | Gemini (agy CLI; API-equivalent list-rate estimate) |
@@ -36,9 +38,12 @@ models programmatically.
 | gpt-6.1-sol | Default/Premium/Standard | $0.002 | Codex |
 | gpt-6.1-terra | Opt-in | $0.001 | Codex |
 | gpt-6-luna | Economy | $0.0001 | Codex |
-| claude-fable-5-2 | Maximum/Premium | $0.008 | Claude (standard API rates; CLI >=2.1.321) |
+| claude-opus-5-6 | Maximum/Premium/Standard | $0.004 | Claude |
+| claude-sonnet-5-6 | Opt-in | $0.002 | Claude |
+| muse-ember-1.1 | Opt-in | $0.00007 | Meta |
+| claude-fable-5-2 | Opt-in | $0.008 | Claude (standard API rates; CLI >=2.1.321) |
 | claude-fable-5-1 | Opt-in | $0.010 | Claude |
-| claude-opus-5-5 | Standard / explicit opt-in | $0.004 | Claude |
+| claude-opus-5-5 | Opt-in | $0.004 | Claude |
 | claude-haiku-5-5 | Economy | $0.0001 | Claude (prompts over 100K: 5x for the whole request) |
 | mistral-large-4 / mistral-large-4-0 | API all tiers (preview, list rate) | $0.00136 | Mistral |
 | mistral-medium-3.5 / mistral-medium-3-5 | CLI all tiers / API opt-in | $0.0015 | Mistral |
@@ -61,7 +66,9 @@ models programmatically.
 
 | Model | Tier | Cost/1K | Consultant |
 |-------|------|---------|------------|
-| gemini-4-hydrogen / level IDs | Default Google tiers | $0.0075 | Gemini (thinking included) |
+| gemini-helium / level IDs | Default Google tiers | $0.0075 | Gemini (thinking included) |
+| mistral-5-flash | Optional | $0.00060 | Mistral API preview |
+| mistral-5-nano | Optional | $0.00030 | Mistral API preview |
 | gemini-4-carbon / level IDs | Explicit CLI frontier option | $0.020 | Gemini (conservative list estimate) |
 | gemini-4-argon-high | Explicit opt-in | $0.020 | Gemini (CLI smoke passed; API-equivalent list-rate estimate) |
 | gemini-4-argon-medium, gemini-4-argon-low | CLI opt-in | $0.020 | Gemini (agy CLI; API-equivalent list-rate estimate) |
@@ -74,9 +81,12 @@ models programmatically.
 | gpt-6.1-sol | Default/Premium/Standard | $0.010 | Codex |
 | gpt-6.1-terra | Opt-in | $0.005 | Codex |
 | gpt-6-luna | Economy | $0.0005 | Codex |
-| claude-fable-5-2 | Maximum/Premium | $0.040 | Claude (thinking included) |
+| claude-opus-5-6 | Maximum/Premium/Standard | $0.020 | Claude |
+| claude-sonnet-5-6 | Opt-in | $0.010 | Claude |
+| muse-ember-1.1 | Opt-in | $0.00035 | Meta |
+| claude-fable-5-2 | Opt-in | $0.040 | Claude (thinking included) |
 | claude-fable-5-1 | Opt-in | $0.050 | Claude |
-| claude-opus-5-5 | Standard / explicit opt-in | $0.020 | Claude |
+| claude-opus-5-5 | Opt-in | $0.020 | Claude |
 | claude-haiku-5-5 | Economy | $0.0005 | Claude (prompts over 100K: 5x for the whole request) |
 | mistral-large-4 / mistral-large-4-0 | API all tiers (preview, list rate) | $0.00418 | Mistral |
 | mistral-medium-3.5 / mistral-medium-3-5 | CLI all tiers / API opt-in | $0.0075 | Mistral |
@@ -159,8 +169,7 @@ invoices):
 | `balanced` | Gemini 4 Argon (High), GPT-6.1 Sol, Mistral Large 4 | ≈ $0.14 | ≈ $0.22 |
 | Every consultant enabled | 9 answering consultants | ≈ $0.30 | ≈ $0.59 |
 
-These examples used Fable 5.1. Current Claude premium/maximum use Fable 5.2,
-and standard uses Opus 5.5/medium; these historical costs are not current quotes.
+These examples used Fable 5.1. Opus 5.6 now serves standard, premium and maximum. Historical costs reflect the earlier configuration.
 Reasoning models add thinking tokens. In those runs, Fable synthesis was the
 largest single item, and Token Plan, coding-plan and subscription models are
 excluded rather than counted as free. The pre-run estimate is a rough lower
@@ -269,7 +278,7 @@ and [Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview).
 ## Gemini 4 Argon
 
 `gemini-4-argon-high` on `agy` and `gemini-4-argon` on the API remain
-explicit opt-in choices. Current Google tiers use Hydrogen; optional Carbon
+explicit opt-in choices. Current Google tiers use Helium; optional Carbon
 maximum is CLI-only. Google lists Argon at $4/M input and $20/M
 output, with an introductory $2/M and $10/M through 2026-11-30. The estimator
 uses the list rate so budgets fail safe; thinking tokens bill as output, and
@@ -287,8 +296,8 @@ API-equivalent rate: $0.75/M input, $3.75/M output through 2026-12-31. Standard
 rates from 2027-01-01 are $1.50/M input and $7.50/M output; the static catalog
 must be refreshed at expiry. Cache, service-tier and subscription adjustments
 are excluded: a CLI estimate is not a subscription invoice. Flash and Argon remain
-explicit choices. Current Google standard/economy tiers use Hydrogen with
-high/medium thinking; premium and default maximum use Hydrogen/xhigh.
+explicit choices. Current Google standard/economy tiers use Helium with
+high/medium thinking; premium and default maximum use Helium/xhigh.
 Source: [Google latest-model guide](https://ai.google.dev/gemini-api/docs/latest-model),
 checked 2026-09-27.
 

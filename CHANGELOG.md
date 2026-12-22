@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 For longer-form release notes (rationale, upgrade guides, performance numbers), see `docs/releases/v<VERSION>.md`.
 
+## [5.14.0] - 2026-12-22
+
+### Changed
+
+- Google tiers now use Gemini Helium. Claude uses Opus 5.6 at high, xhigh and max for standard, premium and maximum. Existing explicit selections stay in place.
+- Refresh the model reference to Artificial Analysis v5.1, including DeepSeek Flash 1214 and self-hosted Muse Glimmer 1.5.
+
+### Added
+
+- Select Sonnet 5.6, Muse Ember 1.1, Kimi K3.2 Flash or either Mistral 5 API preview explicitly. Kimi requires a configured Kimi Code alias.
+
 ## [5.13.0] - 2026-12-12
 
 ### Changed

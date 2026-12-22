@@ -91,6 +91,12 @@ KIMI_CLI_EFFORT=""
 if [[ -n "${KIMI_REASONING_EFFORT:-}" ]]; then
     source "$SCRIPT_DIR/lib/api.sh"
     KIMI_CLI_EFFORT=$(validate_reasoning_effort "$KIMI_REASONING_EFFORT" "$CONSULTANT_NAME") || exit 1
+    if [[ "$KIMI_MODEL" == kimi-code/k3.2-flash ]]; then
+        case "$KIMI_CLI_EFFORT" in
+            low|high|max) ;;
+            *) log_error "[Kimi] K3.2 Flash requires low, high or max effort"; exit 1 ;;
+        esac
+    fi
 fi
 
 # Kimi takes the prompt as the -p argument (it does NOT read stdin). The old

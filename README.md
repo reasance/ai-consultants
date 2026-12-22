@@ -1,8 +1,8 @@
-# AI Consultants v5.13.0
+# AI Consultants v5.14.0
 
 > **Coverage, not a single guess.** A panel of up to 11 frontier models from different vendors fans out on your question in parallel and hands you the *union* of what they collectively see — the risks, edge cases, and approaches a single model misses.
 
-[![Version](https://img.shields.io/badge/version-5.13.0-blue.svg)](https://github.com/reasance/ai-consultants)
+[![Version](https://img.shields.io/badge/version-5.14.0-blue.svg)](https://github.com/reasance/ai-consultants)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-orange.svg)](https://docs.anthropic.com/en/docs/claude-code/skills)
 [![GitHub stars](https://img.shields.io/github/stars/reasance/ai-consultants?style=social)](https://github.com/reasance/ai-consultants)
@@ -521,9 +521,9 @@ and cannot support a comprehensive coverage claim.
 
 | Consultant | `max_quality` | Premium | Standard | Economy |
 |------------|---------------|---------|----------|---------|
-| Claude | claude-opus-5-5 | claude-opus-5-5 | claude-opus-5-5 | claude-haiku-5-5 |
-| Gemini CLI | gemini-4-argon-high | gemini-4-argon-high | gemini-3.8-flash-high | gemini-3.8-flash-low |
-| Gemini API | gemini-4-argon | gemini-4-argon | gemini-3.8-flash | gemini-3.8-flash |
+| Claude | claude-opus-5-6 | claude-opus-5-6 | claude-opus-5-6 | claude-haiku-5-5 |
+| Gemini CLI | gemini-helium-xhigh | gemini-helium-xhigh | gemini-helium-high | gemini-helium-medium |
+| Gemini API | gemini-helium | gemini-helium | gemini-helium | gemini-helium |
 | Codex | gpt-6.3-astra | gpt-6.1-sol | gpt-6.1-sol | gpt-6-luna |
 | Mistral CLI | mistral-medium-3.5 | mistral-medium-3.5 | mistral-medium-3.5 | mistral-medium-3.5 |
 | Mistral API | mistral-large-4 | mistral-large-4 | mistral-large-4 | mistral-large-4 |
@@ -565,9 +565,9 @@ Code 1.4.12, Muse Wonder, 2026-10-24) returned a structured persona answer in
 12 s with requested-only identity and estimated tokens; the API transport is
 offline-tested.
 
-Google tiers now use Hydrogen: medium for economy, high for standard, and
+Google tiers now use Helium: medium for economy, high for standard, and
 xhigh for premium and the default maximum. The CLI uses the exact level ID
-from `agy models`; the API uses `gemini-4-hydrogen` with an explicit tier
+from `agy models`; the API uses `gemini-helium` with an explicit tier
 thinking level. Flash and Argon remain selectable, and current personal pins
 are preserved. For an eligible Ultra/Enterprise account, explicitly opt into
 Carbon/high for maximum with `GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high`
@@ -582,10 +582,9 @@ structured answer with provider-reported identity on 2026-10-15; the preview is 
 `GET /v1/models`, so that listing is not an access check. Vibe keeps
 `mistral-medium-3.5`. The other Mistral
 API IDs (`mistral-medium-3-5`, `mistral-small-2603`) remain catalogued
-opt-ins. Claude
-Fable 5.2 is the premium Claude target at `high`; maximum uses Fable/max.
-Standard uses Opus 5.5/medium and economy uses Haiku 5.5. Claude Code must
-be version 2.1.321 or later. Astra uses `max` in maximum; Sol uses `max` in premium
+opt-ins. Claude uses Opus 5.6 at high for standard, xhigh for premium and
+max for maximum. Economy uses Haiku 5.5. Claude Code 2.1.354 or later
+supports both Opus and Sonnet 5.6. Fable 5.2 remains selectable. Astra uses `max` in maximum; Sol uses `max` in premium
 and `high` in standard. Explicit reasoning-effort settings win. Fable 5.1
 remains an opt-in, with current pins preserved. Selecting a preset later intentionally reapplies that
 preset's tier and can replace an explicit model override for the run.
@@ -701,7 +700,7 @@ later run to adapt when a CLI or credential changes. Environment variables,
 historical generated Claude default and the retired models described below.
 Managed model defaults use `# ai-consultants:default`; `configure` upgrades
 the exact historical defaults it generated when they are not pinned (for
-example `CLAUDE_MODEL=claude-opus-4-8`/`claude-opus-5` to Opus 5.5, and the
+example `CLAUDE_MODEL=claude-opus-4-8`/`claude-opus-5` to Opus 5.6, and the
 previous Gemini, Codex, Mistral API, Qwen, GLM, Grok and DeepSeek defaults),
 and turns the fixed timeouts it generated through 5.1.2 into 0 (no limit).
 To keep a model, run for example
@@ -903,5 +902,5 @@ Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 <!-- BEGIN controller-models: benchmark-reference -->
 ## Model benchmarks and availability
 
-[Current v5.0.2 reference](docs/MODEL_BENCHMARKS.md): Qwen4 Max, Fable 5.2 and Carbon scores, provider contracts and integration choices. Carbon is optional via agy; agy selections use exact inventory checks; Carbon needs Ultra/Enterprise.
+[Current v5.1 reference](docs/MODEL_BENCHMARKS.md): Claude 5.6, Helium, Kimi K3.2 Flash and Muse Ember 1.1 scores, provider contracts and integration choices. Carbon is optional via agy with an exact inventory check on an eligible account.
 <!-- END controller-models: benchmark-reference -->

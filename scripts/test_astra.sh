@@ -90,16 +90,16 @@ bash -c '
     source "$1/config.sh"
     unset CLAUDE_REASONING_EFFORT CODEX_REASONING_EFFORT
     apply_model_tier maximum
-    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" "") == max ]]
-    [[ $(resolve_tier_effort codex "$CODEX_MODEL" "") == max ]]
+    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" "") == max ]] || exit 1
+    [[ $(resolve_tier_effort codex "$CODEX_MODEL" "") == max ]] || exit 1
     apply_model_tier standard
-    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" "") == medium ]]
-    [[ $(resolve_tier_effort codex "$CODEX_MODEL" "") == high ]]
-    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" low) == low ]]
-    [[ -z $(resolve_tier_effort claude claude-fable-5-1 "") ]]
+    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" "") == high ]] || exit 1
+    [[ $(resolve_tier_effort codex "$CODEX_MODEL" "") == high ]] || exit 1
+    [[ $(resolve_tier_effort claude "$CLAUDE_MODEL" low) == low ]] || exit 1
+    [[ -z $(resolve_tier_effort claude claude-fable-5-1 "") ]] || exit 1
     apply_model_tier economy
-    [[ -z $(resolve_tier_effort claude "$CLAUDE_MODEL" "") ]]
-    [[ -z $(resolve_tier_effort codex "$CODEX_MODEL" "") ]]
-    [[ -z ${CLAUDE_REASONING_EFFORT:-}${CODEX_REASONING_EFFORT:-} ]]
+    [[ -z $(resolve_tier_effort claude "$CLAUDE_MODEL" "") ]] || exit 1
+    [[ -z $(resolve_tier_effort codex "$CODEX_MODEL" "") ]] || exit 1
+    [[ -z ${CLAUDE_REASONING_EFFORT:-}${CODEX_REASONING_EFFORT:-} ]] || exit 1
 ' _ "$SCRIPT_DIR"
 printf '%s\n' 'GPT-6 Astra/6.1 Sol/6.1 Terra/Luna effort, tier isolation, payload and pricing checks passed'

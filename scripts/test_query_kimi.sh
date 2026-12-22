@@ -31,7 +31,7 @@ if [[ "${1:-}" == "provider" && "${2:-}" == "list" && "${3:-}" == "--json" ]]; t
     if [[ "${KIMI_FAKE_MODE:-compatible}" == "missing_model" ]]; then
         printf '%s\n' '{"models":{}}'
     else
-        printf '%s\n' '{"models":{"kimi-code/k3.1-pro":{"model":"k3.1-pro"}}}'
+        printf '%s\n' '{"models":{"kimi-code/k3.1-pro":{"model":"k3.1-pro"},"kimi-code/k3.2-flash":{"model":"k3.2-flash"}}}'
     fi
     exit 0
 fi
@@ -144,6 +144,17 @@ test_thinking_effort_reaches_cli() {
         KIMI_CMD="$fake_kimi" KIMI_ARGS_FILE="$TMP_ROOT/effort-args" KIMI_EFFORT_FILE="$effort_file" \
         MAX_RETRIES=1 "$SCRIPT_DIR/query_kimi.sh" "Effort default" "" "$output_file" >/dev/null 2>&1
     assert_eq "max" "$(cat "$effort_file" 2>/dev/null)" "default Kimi thinking effort is max"
+
+    env -u KIMI_REASONING_EFFORT KIMI_MODEL=kimi-code/k3.2-flash \
+        KIMI_CMD="$fake_kimi" KIMI_ARGS_FILE="$TMP_ROOT/effort-args" KIMI_EFFORT_FILE="$effort_file" \
+        MAX_RETRIES=1 "$SCRIPT_DIR/query_kimi.sh" "Flash" "" "$output_file" >/dev/null 2>&1
+    assert_eq high "$(cat "$effort_file")" "Flash defaults to high"
+    if KIMI_MODEL=kimi-code/k3.2-flash KIMI_REASONING_EFFORT=medium KIMI_CMD="$fake_kimi" \
+        KIMI_ARGS_FILE="$TMP_ROOT/effort-args" KIMI_REQUEST_FILE="$request_file" MAX_RETRIES=1 \
+        "$SCRIPT_DIR/query_kimi.sh" "Flash" "" "$output_file" >/dev/null 2>&1; then
+        assert_eq failure success "Flash rejects medium"
+    fi
+    assert_eq no "$([[ -e "$request_file" ]] && echo yes || echo no)" "Flash refuses medium before dispatch"
 
     KIMI_REASONING_EFFORT=HIGH KIMI_CMD="$fake_kimi" KIMI_ARGS_FILE="$TMP_ROOT/effort-args" \
         KIMI_EFFORT_FILE="$effort_file" MAX_RETRIES=1 \

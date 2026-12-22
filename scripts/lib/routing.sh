@@ -335,13 +335,13 @@ get_cost_aware_model() {
     echo ""
 }
 
-# An economy API request can use another effort on the same Hydrogen model ID.
+# An economy API request can use another effort on the same Helium model ID.
 # Explicit effort pins always win; other providers retain their existing policy.
 get_cost_aware_effort() {
     local consultant="$1" model
     [[ "$consultant" == gemini && "${GEMINI_USE_API:-false}" == true && -z "${GEMINI_REASONING_EFFORT:-}" ]] || return 0
     model=$(get_cost_aware_model "$consultant" "${2:-5}")
-    if [[ "$model" == gemini-4-hydrogen ]] && declare -f get_effort_for_tier >/dev/null 2>&1; then
+    if [[ "$model" == gemini-helium ]] && declare -f get_effort_for_tier >/dev/null 2>&1; then
         get_effort_for_tier gemini economy
     fi
 }

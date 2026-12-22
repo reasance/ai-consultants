@@ -309,8 +309,8 @@ done < <(list_parameters)
 case "$(read_value "$WORK_FILE" CLAUDE_MODEL 2>/dev/null || true)" in
     claude-opus-4-8|claude-opus-5)
         if ! has_value_marker "$WORK_FILE" CLAUDE_MODEL "$PIN_MARKER"; then
-            set_value CLAUDE_MODEL "claude-opus-5-5 $DEFAULT_MARKER"
-            echo "Migrated managed Claude default to claude-opus-5-5" >&2
+            set_value CLAUDE_MODEL "claude-opus-5-6 $DEFAULT_MARKER"
+            echo "Migrated managed Claude default to claude-opus-5-6" >&2
         fi
         ;;
 esac
@@ -318,10 +318,10 @@ esac
 # Only explicitly managed current defaults follow the new premium choice.
 # Unmarked and pinned current models remain intentional selections.
 case "$(read_value "$WORK_FILE" CLAUDE_MODEL 2>/dev/null || true)" in
-    claude-fable-5-1|claude-opus-5-5)
+    claude-fable-5-1|claude-fable-5-2|claude-opus-5-5)
         if has_value_marker "$WORK_FILE" CLAUDE_MODEL "$DEFAULT_MARKER" \
             && ! has_value_marker "$WORK_FILE" CLAUDE_MODEL "$PIN_MARKER"; then
-            set_value CLAUDE_MODEL "claude-fable-5-2 $DEFAULT_MARKER"
+            set_value CLAUDE_MODEL "claude-opus-5-6 $DEFAULT_MARKER"
         fi
         ;;
 esac
@@ -350,7 +350,7 @@ esac
 case "$(read_value "$WORK_FILE" GEMINI_MODEL 2>/dev/null || true)" in
     'Gemini 3.1 Pro (High)'|'Gemini 3.7 Flash (High)')
         if ! has_value_marker "$WORK_FILE" GEMINI_MODEL "$PIN_MARKER"; then
-            set_value GEMINI_MODEL "gemini-4-hydrogen-xhigh $DEFAULT_MARKER"
+            set_value GEMINI_MODEL "gemini-helium-xhigh $DEFAULT_MARKER"
         fi ;;
     'Gemini 3.7 Flash (Low)')
         if ! has_value_marker "$WORK_FILE" GEMINI_MODEL "$PIN_MARKER"; then
@@ -359,19 +359,19 @@ case "$(read_value "$WORK_FILE" GEMINI_MODEL 2>/dev/null || true)" in
 esac
 if [[ "$(read_value "$WORK_FILE" GEMINI_API_MODEL 2>/dev/null || true)" == gemini-3.1-pro-preview ]] \
     && ! has_value_marker "$WORK_FILE" GEMINI_API_MODEL "$PIN_MARKER"; then
-    set_value GEMINI_API_MODEL "gemini-4-hydrogen $DEFAULT_MARKER"
+    set_value GEMINI_API_MODEL "gemini-helium $DEFAULT_MARKER"
 fi
 
 # Current unmarked/pinned Gemini choices are user-owned. Only marked defaults
-# follow the new Hydrogen premium target. Retired models migrate below.
+# follow the new Helium premium target. Retired models migrate below.
 for gemini_key in GEMINI_MODEL GEMINI_API_MODEL; do
     if has_value_marker "$WORK_FILE" "$gemini_key" "$DEFAULT_MARKER" \
         && ! has_value_marker "$WORK_FILE" "$gemini_key" "$PIN_MARKER"; then
         case "$gemini_key:$(read_value "$WORK_FILE" "$gemini_key" 2>/dev/null || true)" in
-            GEMINI_MODEL:gemini-4-argon-high|GEMINI_MODEL:gemini-3.8-flash-high|            GEMINI_MODEL:'Gemini 4 Argon (High)'|GEMINI_MODEL:'Gemini 3.8 Flash (High)')
-                set_value GEMINI_MODEL "gemini-4-hydrogen-xhigh $DEFAULT_MARKER" ;;
-            GEMINI_API_MODEL:gemini-4-argon|GEMINI_API_MODEL:gemini-3.8-flash)
-                set_value GEMINI_API_MODEL "gemini-4-hydrogen $DEFAULT_MARKER" ;;
+            GEMINI_MODEL:gemini-4-hydrogen-xhigh|GEMINI_MODEL:gemini-4-argon-high|GEMINI_MODEL:gemini-3.8-flash-high|            GEMINI_MODEL:'Gemini 4 Argon (High)'|GEMINI_MODEL:'Gemini 3.8 Flash (High)')
+                set_value GEMINI_MODEL "gemini-helium-xhigh $DEFAULT_MARKER" ;;
+            GEMINI_API_MODEL:gemini-4-hydrogen|GEMINI_API_MODEL:gemini-4-argon|GEMINI_API_MODEL:gemini-3.8-flash)
+                set_value GEMINI_API_MODEL "gemini-helium $DEFAULT_MARKER" ;;
         esac
     fi
 done

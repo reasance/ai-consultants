@@ -121,11 +121,14 @@ _builtin_rate() {
         claude-sonnet-5-5) pair="0.002 0.01" ;;
         claude-haiku-5-5) pair="0.0001 0.0005" ;;
         claude-fable-5-2) pair="0.008 0.04" ;;
+        claude-opus-5-6) pair="0.004 0.02" ;;
+        claude-sonnet-5-6) pair="0.002 0.01" ;;
         gemini-4-argon|gemini-4-argon-low|gemini-4-argon-medium|gemini-4-argon-high|"gemini 4 argon (low)"|"gemini 4 argon (medium)"|"gemini 4 argon (high)") pair="0.004 0.02" ;;
         gemini-3.8-flash|gemini-3.8-flash-low|gemini-3.8-flash-medium|gemini-3.8-flash-high|"gemini 3.8 flash (low)"|"gemini 3.8 flash (medium)"|"gemini 3.8 flash (high)") pair="0.00075 0.00375" ;;
         gemini-4-carbon|gemini-4-carbon-low|gemini-4-carbon-medium|gemini-4-carbon-high|"gemini 4 carbon (low)"|"gemini 4 carbon (medium)"|"gemini 4 carbon (high)") pair="0.004 0.02" ;;
         gemini-4-hydrogen|gemini-4-hydrogen-low|gemini-4-hydrogen-medium|gemini-4-hydrogen-high|gemini-4-hydrogen-xhigh|"gemini 4 hydrogen (low)"|"gemini 4 hydrogen (medium)"|"gemini 4 hydrogen (high)"|"gemini 4 hydrogen (xhigh)") pair="0.0015 0.0075" ;;
         gemini-4-neon|gemini-4-neon-low|gemini-4-neon-medium|gemini-4-neon-high|gemini-4-neon-xhigh|"gemini 4 neon (low)"|"gemini 4 neon (medium)"|"gemini 4 neon (high)"|"gemini 4 neon (xhigh)") pair="0.003 0.015" ;;
+        gemini-helium|gemini-helium-low|gemini-helium-medium|gemini-helium-high|gemini-helium-xhigh|"gemini helium (low)"|"gemini helium (medium)"|"gemini helium (high)"|"gemini helium (xhigh)") pair="0.0015 0.0075" ;;
         gpt-6-astra) pair="0.01 0.05" ;;
         gpt-6.1-sol) pair="0.002 0.01" ;;
         gpt-6.1-terra) pair="0.001 0.005" ;;
@@ -134,6 +137,8 @@ _builtin_rate() {
         mistral-large-4|mistral-large-4-0) pair="0.00136 0.00418" ;;
         mistral-medium-3.5|mistral-medium-3-5) pair="0.0015 0.0075" ;;
         mistral-small-2603) pair="0.00015 0.0006" ;;
+        mistral-5-flash|mistral-5-0-flash) pair="0.00021 0.0006" ;;
+        mistral-5-nano|mistral-5-0-nano) pair="0.000105 0.0003" ;;
         deepseek-flash) pair="0.0003 0.0012" ;;
         deepseek-v4-pro) pair="0.00132 0.00396" ;;
         grok-4.7) pair="0.002 0.006" ;;
@@ -142,6 +147,7 @@ _builtin_rate() {
         muse-wonder-1.0) pair="0.004 0.02" ;;
         muse-spark-1.3) pair="0.00125 0.00425" ;;
         muse-spark-1.3-contributor) pair="0.0001 0.0002" ;;
+        muse-ember-1.1) pair="0.00007 0.00035" ;;
         qwen4-35b-a3b) pair="0.00006 0.00036" ;;
         glm-5.4|glm-5.4[1m]) pair="0.0014 0.0044" ;;
         *) return 1 ;;
@@ -445,7 +451,7 @@ format_cost_caveats() {
     local responses_dir="${1:-}"
     [[ -d "$responses_dir" ]] || return 0
 
-    local estimated=0 unknown=0 priced=0 f astra_estimate=0 deepseek_flash_estimate=0 grok_47_estimate=0 opus_55_estimate=0 gemini_38_estimate=0 gemini_argon_estimate=0
+    local estimated=0 unknown=0 priced=0 f astra_estimate=0 deepseek_flash_estimate=0 grok_47_estimate=0 opus_estimate=0 gemini_38_estimate=0 gemini_argon_estimate=0
     local unpriced_models=() uncatalogued_models=()
     while IFS= read -r f; do
         [[ -n "$f" ]] || continue
@@ -476,7 +482,7 @@ format_cost_caveats() {
         esac
         if ! jq -e '.metadata.provider_cost_usd | numbers' "$f" >/dev/null 2>&1; then
             [[ "$model" != grok-4.7 ]] || grok_47_estimate=1
-            [[ "$model" != claude-opus-5-5 ]] || opus_55_estimate=1
+            [[ "$model" != claude-opus-5-5 && "$model" != claude-opus-5-6 ]] || opus_estimate=1
         fi
         case "$model" in
             gemini-3.8-flash|gemini-3.8-flash-high|gemini-3.8-flash-medium|gemini-3.8-flash-low|'Gemini 3.8 Flash (High)'|'Gemini 3.8 Flash (Medium)'|'Gemini 3.8 Flash (Low)')
@@ -522,8 +528,8 @@ format_cost_caveats() {
     if [[ $grok_47_estimate -eq 1 ]]; then
         parts="${parts:+$parts; }Grok 4.7 API list-rate estimate includes long-context pricing; cache/regional/priority/Fast adjustments excluded, not an invoice"
     fi
-    if [[ $opus_55_estimate -eq 1 ]]; then
-        parts="${parts:+$parts; }Opus 5.5 Standard API estimate excludes cache/service adjustments, not an invoice"
+    if [[ $opus_estimate -eq 1 ]]; then
+        parts="${parts:+$parts; }Opus Standard API estimate excludes cache/service adjustments, not an invoice"
     fi
     if [[ $gemini_38_estimate -eq 1 ]]; then
         parts="${parts:+$parts; }Gemini 3.8 promotional API estimate through 2026-12-31; cache/service adjustments excluded, not a CLI invoice"

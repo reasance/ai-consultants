@@ -5,10 +5,10 @@ license: MIT
 compatibility: Requires bash, jq, and at least 2 AI CLI tools (agy, codex, vibe, etc.). macOS and Linux.
 metadata:
   author: matteoscurati
-  version: 5.13.0
+  version: 5.14.0
 ---
 
-# AI Consultants v5.13.0 - AI Expert Panel
+# AI Consultants v5.14.0 - AI Expert Panel
 
 **Coverage, not a single guess.** Convene a panel of AI "consultants" from different vendors for coding questions: they fan out in parallel and you get the *union* of what they collectively see — the risks, edge cases, and approaches a single model misses. Each consultant has a **configurable persona** that decorrelates its analysis.
 
@@ -123,13 +123,13 @@ the observed version is recorded only as response provenance.
 The `max_quality` preset enables all 11 consultants. It uses the separately
 Kimi K3.1 Pro at max thinking effort (every Kimi tier), MiniMax-M3.1-Flash (every MiniMax tier), GLM-5.3 (the flagship; Flash serves
 premium/standard/economy) and Qwen4 Max (also the Qwen default; Flash serves
-standard/economy). Hydrogen uses xhigh for Google premium and default maximum, high for standard,
+standard/economy). Helium uses xhigh for Google premium and default maximum, high for standard,
 and medium for economy. Carbon/high is an explicit CLI-only maximum option
 with `GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high` and `GEMINI_USE_API=false`;
 the exact ID must appear in the account's `agy models` inventory. Missing
 access never triggers an API or alternate-model fallback. Flash and Argon
-remain selectable. Claude uses Fable 5.2/high for premium and max for maximum;
-Opus/medium remains standard, with Fable 5.1 pins preserved. Tiers use current models
+remain selectable. Claude uses Opus 5.6 at high for standard, xhigh for premium and max for maximum.
+Explicit Fable and Claude 5.5 pins stay in place. Tiers use current models
 only: since 5.5.0 superseded models are retired, `configure` migrates them, and a retired
 model selected at run time runs with a warning and is reported as unpriced. Mistral
 API mode uses Mistral Large 4 in every tier; the other new Mistral API IDs remain explicit opt-ins.

@@ -57,6 +57,10 @@ if [[ "${1:-}" == "models" ]]; then
         printf '%s\t%s\n' gemini-4-carbon-high 'Gemini 4 Carbon (High)'
         exit 0
     fi
+    if [[ "${AGY_FAKE_MODE:-compatible}" == "helium_exact" ]]; then
+        printf '%s\t%s\n' gemini-helium-high 'Gemini Helium (High)'
+        exit 0
+    fi
     if [[ "${AGY_FAKE_MODE:-compatible}" == "carbon_prefix" ]]; then
         printf '%s\n' gemini-4-carbon-high-extra
         exit 0
@@ -110,6 +114,25 @@ test_new_google_ids_and_carbon_inventory_guard() {
       AGY_FAKE_MODE=carbon_exact AGY_REQUEST_FILE="$sentinel" MAX_RETRIES=1 \
       "$SCRIPT_DIR/query_gemini.sh" test "" "$output" >/dev/null 2>&1 || rc=$?
     assert_eq 0 "$rc" "documented Carbon CLI ID works when exposed by the account"
+}
+
+test_helium_effort() {
+    local fake="$TMP_ROOT/agy-helium" output="$TMP_ROOT/helium.json" args="$TMP_ROOT/helium-args" rc=0
+    make_agy_stub "$fake"
+    local effort
+    for effort in xhigh high; do
+        rc=0
+        GEMINI_CMD="$fake" GEMINI_USE_API=false GEMINI_MODEL=gemini-helium-high \
+          GEMINI_REASONING_EFFORT="$effort" AGY_FAKE_MODE=helium_exact AGY_ARGS_FILE="$args" MAX_RETRIES=1 \
+          "$SCRIPT_DIR/query_gemini.sh" test "" "$output" >/dev/null 2>&1 || rc=$?
+        if [[ "$effort" == xhigh ]]; then
+            assert_eq 1 "$rc" "Helium rejects a conflicting explicit effort"
+            assert_eq absent "$([[ -e "$args" ]] && echo called || echo absent)" "no call on mismatched effort"
+        else
+            assert_eq 0 "$rc" "Helium accepts the matching effort"
+            assert_eq gemini-helium-high "$(awk '/^--model$/{getline; print}' "$args")" "agy receives the exact Helium ID"
+        fi
+    done
 }
 
 test_agy_env_strips_ssh_markers() {
@@ -277,4 +300,5 @@ run_test "Test 5: a partial answer keeps waiting for agy" test_partial_answer_ke
 run_test "Test 6: the exit guard passes status and stdin through" test_exit_guard_passes_status_and_stdin_through
 run_test "Test 7: a model inventory failure names its cause" test_inventory_failure_names_its_cause
 run_test "Test 8: exact Carbon CLI access and no API substitution" test_new_google_ids_and_carbon_inventory_guard
+run_test "Test 9: Helium CLI effort agrees with the account model ID" test_helium_effort
 test_summary "query_gemini"
