@@ -6,7 +6,7 @@ AI Consultants is a multi-model coverage system that queries up to 11 AI consult
 
 **Self-Exclusion**: The invoking agent is automatically excluded from both the panel and synthesis. Claude Code won't query or synthesize with Claude, Codex CLI won't query or synthesize with Codex, etc.
 
-**Version**: 5.13.0
+**Version**: 5.14.0
 
 ## Distribution
 
@@ -789,6 +789,12 @@ curl -fsSL https://raw.githubusercontent.com/reasance/ai-consultants/main/script
 
 ## Changelog
 
+
+### v5.14.0 — Claude 5.6, Gemini Helium and AA v5.1
+
+- `scripts/config.sh` selects Opus 5.6 for standard, premium and maximum. These tiers share one ID, so request construction and cache separation must keep the high, xhigh and max settings distinct. The offline tier test covers that boundary.
+- `scripts/configure.sh` moves managed Fable and Hydrogen choices to Opus 5.6 and Helium. Current user pins remain explicit. `scripts/query_gemini.sh` rejects a CLI effort that conflicts with the exact Helium ID.
+- `scripts/query_kimi.sh` checks the configured Flash alias and validates its three supported efforts. The cost tables use official rates for Ember and both Mistral previews. Kimi Code runs stay unpriced.
 
 ### v5.13.0 — GPT-6.3 Astra in the maximum tier
 

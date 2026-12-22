@@ -1,9 +1,23 @@
 # Model reference: Artificial Analysis Intelligence Index v5.1
 
-Generated from controller-models; snapshot 2026-12-19. Each score belongs to its measured effort and benchmark revision.
+Generated from controller-models; snapshot 2026-12-22. Each score belongs to its measured effort and benchmark revision.
 
 | Model | Measured effort | Index v5.1 | AA USD/task | Serving evidence |
 |---|---|---:|---:|---|
+| Claude Opus 5.6 | max | 65 | $11.56 | API / Claude Code >=2.1.354 |
+| Claude Opus 5.6 | xhigh | 62 | $3.48 | API / Claude Code >=2.1.354 |
+| Claude Opus 5.6 | high | 61 | $2.20 | API / Claude Code >=2.1.354 |
+| Claude Opus 5.6 | low | 59 | $1.44 | API / Claude Code >=2.1.354 |
+| Claude Opus 5.6 | medium | 59 | $1.62 | API / Claude Code >=2.1.354 |
+| Claude Sonnet 5.6 | max | 59 | $7.89 | API / Claude Code >=2.1.354 |
+| Claude Sonnet 5.6 | xhigh | 57 | $2.83 | API / Claude Code >=2.1.354 |
+| Claude Sonnet 5.6 | high | 54 | $1.42 | API / Claude Code >=2.1.354 |
+| Claude Sonnet 5.6 | medium | 49 | $0.74 | API / Claude Code >=2.1.354 |
+| Claude Sonnet 5.6 | low | 46 | $0.56 | API / Claude Code >=2.1.354 |
+| Kimi K3.2 Flash | default | 43 | unknown | Kimi Code subscription, unnamed AA effort |
+| Muse Ember 1.1 | max | 37 | $0.09 | Meta API / Muse Code |
+| Muse Ember 1.1 | xhigh | 35 | $0.07 | Meta API / Muse Code |
+| Muse Ember 1.1 | high | 34 | $0.06 | Meta API / Muse Code |
 | Gemini Helium | xhigh | 55 | $3.80 | Google API and exact agy IDs |
 | Gemini Helium | high | 50 | $2.28 | Google API and exact agy IDs |
 | Gemini Helium | medium | 40 | $0.91 | Google API and exact agy IDs |
@@ -12,7 +26,7 @@ Generated from controller-models; snapshot 2026-12-19. Each score belongs to its
 | DeepSeek V4.1 Flash 1214 | max | 38 | $0.97 | registered transports |
 | DeepSeek V4.1 Flash 1214 | high | 36 | $0.96 | registered transports |
 | Mistral 5 Flash | max | 37 | $0.99 | Mistral API preview |
-| Mistral 5 Nano | max | 33 | $0.56 | Mistral API preview |
+| Mistral 5 Nano | max | 33 | $0.58 | Mistral API preview |
 | Muse Glimmer 1.5 | xhigh | 31 | unknown | Self-hosted weights, benchmark only |
 | GPT-6.3 Astra | max | 61 | $8.06 | registered transports |
 | GPT-6.3 Astra | xhigh | 59 | $3.37 | registered transports |
@@ -45,13 +59,17 @@ Generated from controller-models; snapshot 2026-12-19. Each score belongs to its
 
 ## Integration decision
 
-Google economy uses Helium/medium, standard high, premium and the default maximum xhigh. Carbon/high is an explicit CLI-only maximum option: set GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high and GEMINI_USE_API=false before selecting max_quality. It is never selected automatically and an unavailable model fails before dispatch. Claude keeps Fable 5.2/high for premium, max for maximum and Opus/medium for standard. Qwen uses final qwen4-max for default/premium and maximum (xhigh); Flash stays standard/economy. QWEN3_* names remain compatible. The API defaults to QwenCloud Token Plan OpenAI compatibility; no preview or pay-as-you-go substitution occurs. Active model pins and explicit efforts stay user-owned.
+Google economy uses Helium/medium, standard high, premium and the default maximum xhigh. Carbon/high is an explicit CLI-only maximum option: set GEMINI_FRONTIER_CLI_MODEL=gemini-4-carbon-high and GEMINI_USE_API=false before selecting max_quality. It is never selected automatically and an unavailable model fails before dispatch. Claude uses Opus 5.6 at xhigh for premium, max for maximum and high for standard. Qwen uses final qwen4-max for default/premium and maximum (xhigh); Flash stays standard/economy. QWEN3_* names remain compatible. The API defaults to QwenCloud Token Plan OpenAI compatibility; no preview or pay-as-you-go substitution occurs. Active model pins and explicit efforts stay user-owned.
 
 ## Provider contracts
 
+Claude Code 2.1.354 introduced [Opus and Sonnet 5.6](https://code.claude.com/docs/en/model-config). Both use always-on thinking. Use the exact IDs `claude-opus-5-6` and `claude-sonnet-5-6` for reproducible selection. Claude 5.5 and Fable remain explicit options.
+
+[Kimi K3.2 Flash](https://www.kimi.com/code/docs/en/kimi-code/models.html) uses `kimi-code/k3.2-flash` with low, high or max on eligible accounts. AA does not name its effort. [Muse Ember 1.1](https://dev.meta.ai/docs/muse-ember) uses `muse-ember-1.1` on Meta API and Muse Code.
+
 Fable 5.2 uses `claude-fable-5-2`, adaptive thinking always on, and low/medium/high/xhigh/max effort (API default high). Claude Code requires version 2.1.321 or later and an eligible plan or usage credits. Standard API token rates are $8 input / $40 output per million; fast mode costs $16/$80 and is not enabled by this integration. Fable 5.1 remains a supported explicit choice. AA labels its Fable measurements Default Fallback; this does not authorize local silent fallbacks or additional model calls.
 
-Google made `gemini-4-carbon` publicly available on November 10. Only the separate cyber-permissive variant remains allowlisted. The standard model supports low/medium/high thinking, default medium. A high benchmark score therefore requires explicitly requesting high. Google documents agy IDs gemini-4-carbon-low/medium/high. Carbon requires an enabled Ultra/Enterprise account and is absent from the checked local agy 1.5.9 inventory (November 15, 2026). The integrations check the exact requested ID and fail without a substitute.
+Google made `gemini-4-carbon` publicly available on November 10. Only the separate cyber-permissive variant remains allowlisted. The standard model supports low/medium/high thinking, default medium. A high benchmark score therefore requires explicitly requesting high. Google documents agy IDs gemini-4-carbon-low/medium/high. Carbon requires an enabled Ultra/Enterprise account. All three IDs appeared in the local agy 1.6.2 inventory (December 22, 2026). The integrations check the exact requested ID and fail without a substitute.
 
 Gemini Helium is the preferred Google model. The API accepts minimal, low, medium, high and xhigh. Antigravity uses the four exact IDs from `gemini-helium-low` through `gemini-helium-xhigh`. Standard API rates are $1.50 input and $7.50 output per million tokens. [Google pricing](https://aistudio.google.com/docs/pricing#gemini-helium)
 
@@ -79,7 +97,7 @@ AA v5.1 introduces FrontierPhysics, AutomationBench-AA 1.5 and GDP.pdf v1.1. All
 
 AA USD/task is a weighted benchmark cost from the API snapshot. Repository work has its own cost profile. Separate Coding/Agentic Index fields remain unknown where AA returns null; legacy fields are not invented from the overall Intelligence Index.
 
-Under the existing 8/20-point rule, the maximum is 62: frontier starts at 54.0 and mid at 42.0. Bands are relative, so an unchanged model can move down when a new leader arrives. A generic index is advisory evidence and does not qualify a reviewer for a specific repository.
+Under the existing 8/20-point rule, the maximum is 65: frontier starts at 57.0 and mid at 45.0. Bands are relative, so an unchanged model can move down when a new leader arrives. A generic index is advisory evidence and does not qualify a reviewer for a specific repository.
 
 Sources: [AA methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking), [AA API](https://artificialanalysis.ai/data-api/docs/reference), [Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Carbon API](https://aistudio.google.com/docs/models/gemini-4-carbon), [Carbon Cloud limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon), [Carbon pricing](https://aistudio.google.com/docs/pricing#gemini-4-carbon).
 

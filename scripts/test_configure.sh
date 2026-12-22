@@ -365,7 +365,7 @@ test_claude_default_migration_and_pin() {
     printf '%s\n' 'CLAUDE_MODEL=claude-opus-5' > "$cfg/.env"
 
     run_clean_configure "$cfg" --force >/dev/null 2>&1
-    assert_eq "claude-fable-5-2" "$(read_env "$cfg/.env" CLAUDE_MODEL)" \
+    assert_eq "claude-opus-5-6" "$(read_env "$cfg/.env" CLAUDE_MODEL)" \
         "managed legacy Claude default follows the current premium model"
     assert_contains "$(grep '^CLAUDE_MODEL=' "$cfg/.env")" "# ai-consultants:default" \
         "migrated Claude default records managed provenance"
@@ -373,7 +373,7 @@ test_claude_default_migration_and_pin() {
     run_clean_configure "$cfg" --force \
         --set CLAUDE_MODEL=claude-opus-5-5 >/dev/null 2>&1
     assert_eq "claude-opus-5-5" "$(read_env "$cfg/.env" CLAUDE_MODEL)" \
-        "explicit lower-cost Opus 5.5 remains selectable"
+        "explicit Opus 5.5 remains selectable"
     assert_contains "$(grep '^CLAUDE_MODEL=' "$cfg/.env")" "# ai-consultants:pin" \
         "explicit model override records pin provenance"
 
@@ -395,7 +395,7 @@ test_claude_default_migration_and_pin() {
     mkdir -p "$cfg"
     printf '%s\n' 'CLAUDE_MODEL=claude-opus-4-8' > "$cfg/.env"
     run_clean_configure "$cfg" --force >/dev/null 2>&1
-    assert_eq "claude-fable-5-2" "$(read_env "$cfg/.env" CLAUDE_MODEL)" \
+    assert_eq "claude-opus-5-6" "$(read_env "$cfg/.env" CLAUDE_MODEL)" \
         "older managed Claude default follows the current premium model"
 
     cfg="$TMP/claude-non-opus-choice"

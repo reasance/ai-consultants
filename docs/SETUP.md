@@ -365,6 +365,12 @@ Verify: `mmx --version`
 
 ### December model choices
 
+For Kimi K3.2 Flash, set `KIMI_MODEL=kimi-code/k3.2-flash` with that alias
+configured in Kimi Code and an eligible subscription. The default effort is
+high. Low and max are also supported. No standalone Kimi API price is assumed.
+Choose `META_MODEL=muse-ember-1.1` for Muse Code or the Meta API.
+
+
 Mistral 5 Flash and Nano are explicit API choices. Set `MISTRAL_USE_API=true`
 and choose `MISTRAL_MODEL=mistral-5-flash` or `MISTRAL_MODEL=mistral-5-nano`
 with a Mistral API key. DeepSeek now serves Flash 1214 through `deepseek-flash`.
@@ -990,7 +996,7 @@ from the alias. No CLI transport is introduced.
 Sources: [models/pricing](https://api-docs.deepseek.com/quick_start/pricing/) and
 [thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/).
 
-### Grok 4.7 and Claude Opus 5.5
+### Grok 4.7 and Claude Opus 5.6
 
 Grok uses `grok-4.7` in every tier since 5.5.0 (same price as Grok 4.5).
 `grok-4.5` and `grok-4.6` are retired: configure migrates them even when
@@ -998,13 +1004,13 @@ pinned, and `--set` refuses them. Unrelated IDs survive.
 The existing capability/model inventory probes, strict sandbox and OAuth
 isolation still apply; the Grok 4.7 Fast variant is not implicitly selected.
 
-Claude uses Fable 5.2/max for maximum, Fable 5.2/high for premium and
-Opus 5.5/medium for standard. Economy keeps Haiku 5.5. Fable 5.1 remains an
-explicit opt-in. Claude Code requires version 2.1.321 or later for Fable 5.2.
-Configure migrates only marked managed current defaults to Fable 5.2;
-unmarked and pinned current-model choices remain. Pinned retired models still move to their same-family successor.
+Claude uses Opus 5.6 at max for maximum, xhigh for premium and high for
+standard. Economy keeps Haiku 5.5. Use Claude Code 2.1.354 or later.
+Select `claude-sonnet-5-6` or `claude-fable-5-2` explicitly when needed.
+Configure moves managed Fable defaults to Opus 5.6 and preserves explicit
+choices of supported models.
 
-Opus 5.5 has always-on adaptive thinking, including empty thinking display
+Opus 5.6 has always-on adaptive thinking, including empty thinking display
 blocks. Our tool-free single-turn API request omits thinking overrides, sampling
 parameters and forced tool choice; parsing selects visible text by block type.
 Both CLI and API use the matching tier's effort unless `CLAUDE_REASONING_EFFORT`
@@ -1014,7 +1020,7 @@ The total-output budget remains 16384. Content identity and terminal success rem
 These additions have offline regression coverage. Grok 4.7 and Opus 5.5 CLI
 smokes passed on 2026-09-28. New API transports remain separately unverified. Frozen
 P1.6 benchmark IDs/efforts/preregistration are not changed by this update.
-See the [Opus migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide)
+See the [Opus migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
 and [Grok 4.7](https://docs.x.ai/developers/grok-4-7).
 
 ### Gemini Helium and optional Carbon

@@ -235,10 +235,10 @@ build_openai_request() {
 # Build request body for Anthropic API (Claude API mode)
 # Usage: build_anthropic_request <prompt> <model> [max_tokens] [effort]
 # The effort goes in output_config.effort; without it the model's own
-# default applies (medium on Opus 5.5 and Haiku 5.5, high elsewhere).
+# default applies.
 build_anthropic_request() {
     local prompt="$1"
-    local model="${2:-claude-fable-5-2}"
+    local model="${2:-claude-opus-5-6}"
     local max_tokens="${3:-16384}"
     local effort="${4:-}"
 

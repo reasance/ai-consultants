@@ -57,12 +57,11 @@ inspection.
 Model defaults carry an `# ai-consultants:default` marker. On rewrite,
 `configure` upgrades the exact historical defaults it generated, marked or
 unmarked, unless they are pinned: `CLAUDE_MODEL=claude-opus-4-8`/`claude-opus-5`
-to Opus 5.5, plus the previous Gemini (CLI and API), Codex, Mistral API, Qwen,
+to Opus 5.6, plus the previous Gemini (CLI and API), Codex, Mistral API, Qwen,
 GLM, Grok and DeepSeek defaults, and the fixed timeouts described under
 [Timeouts, Waiting and Retries](#timeouts-waiting-and-retries). An explicit
 model override supplied with `--set` is stored with `# ai-consultants:pin`, so
-`--set CLAUDE_MODEL=claude-opus-5-5` keeps Opus 5.5 (the standard/medium
-target) as the default.
+`--set CLAUDE_MODEL=claude-opus-5-5` keeps Opus 5.5 as the default.
 Retired models (5.5.0, listed with their replacements under `retired_models`
 in `docs/cost_rates.json`) are replaced even when pinned: the marker is kept,
 the old value is recorded as `migrated-from=`, and `--set` refuses them. A
@@ -268,8 +267,8 @@ GEMINI_API_MAX_TOKENS=32768           # API thinking + visible output
 GEMINI_FRONTIER_CLI_MODEL=             # optional Carbon maximum; CLI-only
 CODEX_MODEL=gpt-6.1-sol    # max_quality uses gpt-6.3-astra
 CODEX_API_MAX_TOKENS=16384
-CLAUDE_MODEL=claude-fable-5-2
-# Matching Claude tier defaults: Fable 5.2/max, Fable 5.2/high, Opus 5.5/medium.
+CLAUDE_MODEL=claude-opus-5-6
+# Opus 5.6 uses max for maximum, xhigh for premium and high for standard.
 # CLAUDE_REASONING_EFFORT overrides the tier effort; Fable 5.1 remains opt-in.
 CLAUDE_API_MAX_TOKENS=16384  # API only: adaptive thinking + visible output
 MISTRAL_MODEL=mistral-large-4

@@ -309,8 +309,8 @@ done < <(list_parameters)
 case "$(read_value "$WORK_FILE" CLAUDE_MODEL 2>/dev/null || true)" in
     claude-opus-4-8|claude-opus-5)
         if ! has_value_marker "$WORK_FILE" CLAUDE_MODEL "$PIN_MARKER"; then
-            set_value CLAUDE_MODEL "claude-opus-5-5 $DEFAULT_MARKER"
-            echo "Migrated managed Claude default to claude-opus-5-5" >&2
+            set_value CLAUDE_MODEL "claude-opus-5-6 $DEFAULT_MARKER"
+            echo "Migrated managed Claude default to claude-opus-5-6" >&2
         fi
         ;;
 esac
@@ -318,10 +318,10 @@ esac
 # Only explicitly managed current defaults follow the new premium choice.
 # Unmarked and pinned current models remain intentional selections.
 case "$(read_value "$WORK_FILE" CLAUDE_MODEL 2>/dev/null || true)" in
-    claude-fable-5-1|claude-opus-5-5)
+    claude-fable-5-1|claude-fable-5-2|claude-opus-5-5)
         if has_value_marker "$WORK_FILE" CLAUDE_MODEL "$DEFAULT_MARKER" \
             && ! has_value_marker "$WORK_FILE" CLAUDE_MODEL "$PIN_MARKER"; then
-            set_value CLAUDE_MODEL "claude-fable-5-2 $DEFAULT_MARKER"
+            set_value CLAUDE_MODEL "claude-opus-5-6 $DEFAULT_MARKER"
         fi
         ;;
 esac

@@ -365,7 +365,11 @@ export META_USE_API
 # KIMI_MODEL_THINKING_EFFORT, which overrides the user's [thinking] setting.
 # Unset means max; an explicitly empty value leaves the CLI's own effort.
 KIMI_MODEL="${KIMI_MODEL:-kimi-code/k3.1-pro}"
-KIMI_REASONING_EFFORT="${KIMI_REASONING_EFFORT-max}"
+if [[ "$KIMI_MODEL" == kimi-code/k3.2-flash ]]; then
+    KIMI_REASONING_EFFORT="${KIMI_REASONING_EFFORT-high}"
+else
+    KIMI_REASONING_EFFORT="${KIMI_REASONING_EFFORT-max}"
+fi
 KIMI_TIMEOUT_SECONDS="${KIMI_TIMEOUT:-0}"
 KIMI_CMD="${KIMI_CMD:-kimi}"
 # CLI installation: curl -L code.kimi.com/install.sh | bash
@@ -374,7 +378,7 @@ KIMI_CMD="${KIMI_CMD:-kimi}"
 # CLAUDE CONFIGURATION - The Synthesizer (v2.2)
 # =============================================================================
 
-CLAUDE_MODEL="${CLAUDE_MODEL:-claude-fable-5-2}"
+CLAUDE_MODEL="${CLAUDE_MODEL:-claude-opus-5-6}"
 CLAUDE_API_MAX_TOKENS="${CLAUDE_API_MAX_TOKENS:-16384}"
 CLAUDE_TIMEOUT_SECONDS="${CLAUDE_TIMEOUT:-0}"
 CLAUDE_CMD="${CLAUDE_CMD:-claude}"
@@ -698,7 +702,7 @@ get_model_for_tier() {
     case "$tier" in
         maximum|max_quality|max-quality)
             case "$consultant" in
-                claude)   echo "claude-fable-5-2" ;;
+                claude)   echo "claude-opus-5-6" ;;
                 gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-xhigh" ;;
                 codex)    echo "gpt-6.3-astra" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
@@ -714,7 +718,7 @@ get_model_for_tier() {
             ;;
         premium|max|best)
             case "$consultant" in
-                claude)   echo "claude-fable-5-2" ;;
+                claude)   echo "claude-opus-5-6" ;;
                 gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-xhigh" ;;
                 codex)    echo "gpt-6.1-sol" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
@@ -730,7 +734,7 @@ get_model_for_tier() {
             ;;
         standard|medium|balanced)
             case "$consultant" in
-                claude)   echo "claude-opus-5-5" ;;
+                claude)   echo "claude-opus-5-6" ;;
                 gemini)   [[ "$transport" == "api" ]] && echo "gemini-helium" || echo "gemini-helium-high" ;;
                 codex)    echo "gpt-6.1-sol" ;;
                 mistral)  [[ "$transport" == "api" ]] && echo "mistral-large-4" || echo "mistral-medium-3.5" ;;
@@ -776,14 +780,14 @@ get_effort_for_tier() {
             esac ;;
         premium|max|best)
             case "$1" in
-                claude) echo "high" ;;
+                claude) echo "xhigh" ;;
                 gemini) echo "xhigh" ;;
                 codex) echo "max" ;;
                 *) echo "" ;;
             esac ;;
         standard|medium|balanced)
             case "$1" in
-                claude) echo "medium" ;;
+                claude) echo "high" ;;
                 gemini) echo "high" ;;
                 codex) echo "high" ;;
                 *) echo "" ;;
@@ -1185,4 +1189,4 @@ list_presets() {
 # VERSION
 # =============================================================================
 
-AI_CONSULTANTS_VERSION="5.13.0"
+AI_CONSULTANTS_VERSION="5.14.0"

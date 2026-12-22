@@ -28,13 +28,13 @@ fi
 printf '%s\n' "$@" > "$CLAUDE_ARGS_FILE"
 prompt=$(cat)
 [[ -z "${CLAUDE_PROMPT_FILE:-}" ]] || printf '%s' "$prompt" > "$CLAUDE_PROMPT_FILE"
-printf '%s\n' '{"type":"assistant","message":{"id":"msg1","model":"claude-fable-5-2","content":[{"type":"text","text":"hello"}]}}'
-printf '%s\n' '{"type":"result","subtype":"success","model":"claude-fable-5-2","result":"hello","stop_reason":"end_turn","usage":{"input_tokens":10,"cache_creation_input_tokens":20,"cache_read_input_tokens":30,"output_tokens":40},"modelUsage":{"claude-fable-5-2":{"inputTokens":10,"outputTokens":40,"cacheReadInputTokens":30,"cacheCreationInputTokens":20,"costUSD":0.42}}}'
+printf '%s\n' '{"type":"assistant","message":{"id":"msg1","model":"claude-opus-5-6","content":[{"type":"text","text":"hello"}]}}'
+printf '%s\n' '{"type":"result","subtype":"success","model":"claude-opus-5-6","result":"hello","stop_reason":"end_turn","usage":{"input_tokens":10,"cache_creation_input_tokens":20,"cache_read_input_tokens":30,"output_tokens":40},"modelUsage":{"claude-opus-5-6":{"inputTokens":10,"outputTokens":40,"cacheReadInputTokens":30,"cacheCreationInputTokens":20,"costUSD":0.42}}}'
 EOF
     chmod +x "$fake"
 
     AI_CONSULTANTS_CONFIG_DIR="$TMP/config" CLAUDE_CMD="$fake" \
-        CLAUDE_MODEL=claude-fable-5-2 CLAUDE_USE_API=false \
+        CLAUDE_MODEL=claude-opus-5-6 CLAUDE_USE_API=false \
         CLAUDE_PROMPT_FILE="$TMP/prompt" CLAUDE_ARGS_FILE="$TMP/args" ENABLE_PERSONA=true \
         "$SCRIPT_DIR/query_claude.sh" test "" "$output" >/dev/null 2>&1 || rc=$?
 
@@ -47,9 +47,9 @@ EOF
         "CLI provider usage is marked measured"
     assert_eq 0.42 "$(jq -r '.metadata.provider_cost_usd' "$output")" \
         "CLI provider cost is persisted"
-    assert_eq claude-fable-5-2 "$(jq -r '.metadata.requested_model' "$output")" \
+    assert_eq claude-opus-5-6 "$(jq -r '.metadata.requested_model' "$output")" \
         "Claude records the requested content model separately"
-    assert_eq claude-fable-5-2 "$(jq -r '.model' "$output")" \
+    assert_eq claude-opus-5-6 "$(jq -r '.model' "$output")" \
         "CLI provider attestation supplies the effective content model"
     assert_eq provider-reported "$(jq -r '.metadata.model_identity_source' "$output")" \
         "assistant content model is distinguished from billing participants"
@@ -63,10 +63,10 @@ EOF
         "Claude consultation excludes ambient setting sources"
     assert_match '--tools' "$(tr '\n' ' ' < "$TMP/args")" \
         "Claude consultation disables tools"
-    assert_match '--model claude-fable-5-2' "$(tr '\n' ' ' < "$TMP/args")" \
-        "Claude CLI request selects Fable 5.2"
-    assert_match '--effort high' "$(tr '\n' ' ' < "$TMP/args")" \
-        "Fable premium effort reaches the native CLI"
+    assert_match '--model claude-opus-5-6' "$(tr '\n' ' ' < "$TMP/args")" \
+        "Claude CLI request selects Opus 5.6"
+    assert_match '--effort xhigh' "$(tr '\n' ' ' < "$TMP/args")" \
+        "Opus 5.6 premium effort reaches the native CLI"
 }
 
 test_cli_safety_route_uses_provider_identity() {
@@ -124,19 +124,19 @@ EOF
 
     PATH="$TMP:$PATH" AI_CONSULTANTS_CONFIG_DIR="$TMP/config" \
         ANTHROPIC_API_KEY=test-key CLAUDE_API_REQUEST_FILE="$request" \
-        CLAUDE_MODEL=claude-fable-5-2 CLAUDE_USE_API=true ENABLE_PERSONA=false \
+        CLAUDE_MODEL=claude-opus-5-6 CLAUDE_USE_API=true ENABLE_PERSONA=false \
         MAX_RETRIES=1 RATE_LIMIT_DIR="$TMP/rate-api-safety" \
         "$SCRIPT_DIR/query_claude.sh" test "" "$output" >/dev/null 2>&1 || rc=$?
 
     assert_eq 0 "$rc" "safety-routed Claude API response completes"
-    assert_eq claude-fable-5-2 "$(jq -r '.model' "$request")" \
-        "Claude API request selects Fable 5.2"
-    assert_eq high "$(jq -r '.output_config.effort' "$request")" \
-        "Fable premium effort reaches the Anthropic API"
-    assert_eq claude-fable-5-2 "$(jq -r '.metadata.requested_model' "$output")" \
-        "API safety route preserves requested Fable 5.2"
+    assert_eq claude-opus-5-6 "$(jq -r '.model' "$request")" \
+        "Claude API request selects Opus 5.6"
+    assert_eq xhigh "$(jq -r '.output_config.effort' "$request")" \
+        "Opus 5.6 premium effort reaches the Anthropic API"
+    assert_eq claude-opus-5-6 "$(jq -r '.metadata.requested_model' "$output")" \
+        "API safety route preserves requested Opus 5.6"
     assert_eq claude-opus-5 "$(jq -r '.model' "$output")" \
-        "API safety route is never labeled as Fable 5.2"
+        "API safety route is never labeled as Opus 5.6"
     assert_eq provider-reported "$(jq -r '.metadata.model_identity_source' "$output")" \
         "API safety route records provider-reported identity"
 }
